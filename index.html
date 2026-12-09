@@ -137,15 +137,18 @@ function route(){
   const n=notes.find(x=>x.id===location.hash.slice(1));
   $("wrap").classList.toggle("reading",!!n);
   if(n){render(n);window.scrollTo(0,0)}
-  else if(notes[0]&&innerWidth>820){render(notes[0])}
+  else{const erste=notes.find(x=>!filter||x.fach===filter);if(erste&&(innerWidth>820||festesFach))render(erste)}
   liste();
 }
 $("q").addEventListener("input",e=>{query=e.target.value;liste()});
+let festesFach=false;
 addEventListener("hashchange",route);
 fetch("notes.json").then(r=>r.json()).then(d=>{
   notes=d;
   const faecher=new Set(d.map(n=>n.fach)).size;
   $("sub").textContent=`Berufsschule TBZ · ${d.length} Notizen in ${faecher} Fächern · wird laufend ergänzt`;
+  const pf=new URLSearchParams(location.search).get("fach");
+  if(pf){filter=pf;festesFach=true;$("chips").style.display="none";}
   chips();route();
 }).catch(()=>{$("list").innerHTML=`<li class="empty">Notizen konnten nicht geladen werden.</li>`});
 }
