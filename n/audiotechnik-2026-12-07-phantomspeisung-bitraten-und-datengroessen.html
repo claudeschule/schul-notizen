@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Phantomspeisung, Bitraten und Dateigrößen – Audiotechnik</title>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><style>
+:root{--f:#7c3aed;--bg:#f6f7fb;--k:#fff;--t:#1f2330;--g:#6b7280;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;font-size:17px}
+header{background:linear-gradient(135deg,var(--f),#111827);color:#fff;padding:34px 24px 30px}
+header .in{max-width:1180px;margin:auto}
+header .chip{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.5px}
+header h1{margin:10px 0 6px;font-size:32px;line-height:1.2}
+header .meta{opacity:.85;margin:0}
+header a{color:#fff;opacity:.8;font-size:14px;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:28px 24px 80px}
+nav{position:sticky;top:20px;align-self:start;background:var(--k);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+nav b{font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:var(--t);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--bg);color:var(--f)}
+main{min-width:0}
+.karte{background:var(--k);border-radius:var(--r);padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:5px solid #e5e7eb}
+.karte h2{margin:0 0 12px;font-size:23px;display:flex;align-items:center;gap:10px}
+.sym{font-size:22px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--f)}
+.wichtig{border-top-color:#f59e0b;background:#fffbeb}
+.ablauf{border-top-color:var(--f)}.notizen{border-top-color:#3b82f6}.rechnen{border-top-color:#8b5cf6}
+.beispiele{border-top-color:#10b981}.aufgaben{border-top-color:#ef4444}.offen{border-top-color:#9ca3af}.karten{border-top-color:#ec4899}
+strong{color:#111}.wichtig li{margin:6px 0}
+.info{background:#eef4ff;border-left:5px solid #3b82f6;padding:12px 16px;border-radius:10px;margin:14px 0}
+.rechnen ol{counter-reset:s;list-style:none;padding-left:0}
+.rechnen ol>li{counter-increment:s;position:relative;padding:8px 12px 8px 48px;margin:6px 0;background:#f5f3ff;border-radius:10px}
+.rechnen ol>li::before{content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ablauf ul,.ablauf ol{list-style:none;padding-left:0;border-left:3px solid var(--f);margin-left:8px}
+.ablauf li{position:relative;padding:4px 0 10px 22px}
+.ablauf li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--f)}
+.zeit{display:inline-block;font-weight:700;color:var(--f);margin-right:10px;font-variant-numeric:tabular-nums}
+.karten ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lk{background:#fdf2f8;border-radius:12px;padding:14px;cursor:pointer;min-height:96px;border:2px solid #fbcfe8;transition:.2s}
+.lk:hover{transform:translateY(-2px)}.lk .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #f9a8d4;color:#9d174d}
+.lk.offen .a{display:block}.lk .f{font-weight:600}.lk::after{content:"antippen zum Umdrehen";display:block;font-size:11px;color:#be185d;margin-top:6px;opacity:.6}
+.lk.offen::after{content:""}
+figure{margin:16px 0;background:#f9fafb;border-radius:12px;padding:10px;border:1px solid #eef0f3}
+figure img{width:100%;border-radius:8px;cursor:zoom-in;display:block}
+figcaption{font-size:14px;color:var(--g);padding:8px 4px 2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}th{background:#f3f4f6}
+code{background:#f3f4f6;padding:1px 6px;border-radius:6px;font-size:.92em}
+.pfeil{color:var(--f);font-weight:700}hr{border:0;border-top:1px solid #e5e7eb;margin:20px 0}
+.quelle{color:var(--g);font-size:13px;text-align:center}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:95vw;max-height:92vh;border-radius:8px}
+mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cursor:pointer;padding:0 1px}
+#nvknopf{position:absolute;display:none;z-index:8;background:#111827;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#nvknopf:hover{background:#f59e0b;color:#111}
+.fragen{border-top-color:#f59e0b}.fragen li{margin:8px 0}.fragen button{margin-left:8px;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font:13px "Segoe UI",sans-serif}
+.fragen .erk{background:#111827;color:#fff}.fragen .weg{background:#e5e7eb}
+.tipp{font-size:14px;color:var(--g);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:18px;border:1px dashed #d1d5db}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav,#zoom{display:none}.wrap{display:block}.karte{box-shadow:none;break-inside:avoid}.lk .a{display:block}}
+</style></head>
+<body data-fach="Audiotechnik" data-thema="Phantomspeisung, Bitraten und Dateigrößen">
+<header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
+<span class="chip">AU · Audiotechnik</span>
+<h1>Phantomspeisung, Bitraten und Dateigrößen</h1><p class="meta">07.12.2026 · 43 Min. · Kapitel 6 „Audioschnittstellen“ und Kapitel 7 „Stereo Audio Formate <span class='pfeil'>→</span> Bitraten“ (MMTS / Isyflow)</p></div></header>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a></nav><main>
+<div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
+<section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
+<ul>
+<li><strong>Phantomspeisung:</strong> Gleichspannung (meist <strong>+48 V</strong>) für <strong>Kondensatormikrofone</strong>, die über das normale <strong>symmetrische XLR-Kabel</strong> mitgeschickt wird, ohne extra Stromkabel.
+</li>
+<li><strong>Bitrate unkomprimiert:</strong> $b_r = f_t \times Q \times n$ (Abtastfrequenz × Bit × Kanäle). Stereo-WAV mit 44,1 kHz / 16 Bit = <strong>1411,2 kbit/s</strong>.
+</li>
+<li><strong>Bitrate komprimiert:</strong> Mit dem <strong>Kompressionsfaktor K</strong> multiplizieren: $b_r = f_t \times Q \times n \times K$. MP3 mit K = 0,136 ≈ <strong>192 kbit/s</strong>.
+</li>
+<li><strong>Dateigröße:</strong> $F_s = b_r \times t$ (Bitrate × Zeit in Sekunden), Ergebnis in Bit, durch 8 ergibt Byte.
+</li>
+<li><strong>Präfixe:</strong> Bei <strong>Bitraten dezimal</strong> (1000 bit/s = 1 kbit/s), bei <strong>Dateigrößen binär</strong> (1024 Byte = 1 KB).
+</li></ul>
+</section>
+<section id="a1" class="karte ablauf"><h2><span class="sym">🎬</span>Ablauf der Stunde</h2>
+<ul>
+<li class="zl"><span class="zeit">13:27</span>Start auf MMTS, Seite 29/34: Frage zur <strong>Phantomspeisung</strong> bei XLR-Leitungen
+</li>
+<li class="zl"><span class="zeit">13:28</span>Recherche zur Phantomspeisung (Wiki.Audio)
+</li>
+<li class="zl"><span class="zeit">13:29</span>Antwort ins MMTS eingetragen und eingereicht
+</li>
+<li class="zl"><span class="zeit">13:30</span>Weiter zu Kapitel <em>7. Stereo Audio Formate <span class='pfeil'>→</span> Bitraten</em>: unkomprimierte Bitrate (PCM)
+</li>
+<li class="zl"><span class="zeit">13:32</span>Formel $b_r = f_t \times Q \times n$, dezimale Präfixe, Aufgabe <em>Bitrate WAV</em>
+</li>
+<li class="zl"><span class="zeit">13:36</span>Komprimierte Bitraten: Codierung und Kompressionsfaktor <strong>K</strong>, Aufgabe <em>Bitrate MP3</em>
+</li>
+<li class="zl"><span class="zeit">13:45</span>MP3-Bitrate ausgerechnet: 191,92 kbit/s
+</li>
+<li class="zl"><span class="zeit">13:46</span>Neues Thema <strong>Datengrößen</strong>: $F_s = b_r \times t$, binäre Präfixe
+</li>
+<li class="zl"><span class="zeit">13:47</span>Aufgabe <em>CD-Sammlung Rippen</em>, Teil A begonnen (70 min = 4200 s)
+</li>
+<li class="zl"><span class="zeit">14:10</span>Ende der Aufnahme, CD-Aufgabe noch offen
+</li></ul>
+</section>
+<section id="a2" class="karte notizen"><h2><span class="sym">📒</span>Notizen</h2>
+<h3>Phantomspeisung</h3>
+<div class="info"><strong>Definition:</strong> Phantomspeisung ist eine <strong>Gleichspannungsversorgung</strong>, die über ein normales <strong>symmetrisches XLR-Mikrofonkabel</strong> vom Mischpult oder Audio-Interface direkt an das angeschlossene Mikrofon geschickt wird.</div>
+<figure><img src="../img/2026-12-07_13-27_13-28-52_0040_0200_0920_0500.jpg" alt="Wiki.Audio: Phantomspeisung" loading="lazy" onclick="gross(this)"><figcaption>Wiki.Audio: Phantomspeisung</figcaption></figure>
+<ul>
+<li>Typisch <strong>48 V</strong> (seltener 12 V oder 24 V), gekennzeichnet als <strong>+48V</strong>.
+</li>
+<li>Wird vor allem für <strong>Kondensatormikrofone</strong> gebraucht (sie brauchen Strom, dynamische Mikrofone nicht).
+</li>
+<li>Die Spannung liegt <strong>gleich hoch auf beiden Signaladern</strong> (XLR <strong>Pin 2 und Pin 3</strong>), zurück geht sie über den <strong>Kabelschirm (Pin 1)</strong>.
+</li>
+<li>Weil zwischen Pin 2 und 3 <strong>kein Spannungsunterschied</strong> entsteht, wird das <strong>Audiosignal nicht gestört</strong>. Das passt zur symmetrischen Übertragung: Der Empfänger subtrahiert, die gleiche Spannung auf beiden Adern fällt weg.
+</li>
+<li>Deshalb können auch <strong>dynamische Mikrofone</strong> am gleichen Eingang bleiben, ohne dass die Phantomspeisung ausgeschaltet werden muss.
+</li>
+<li>Vorteil: betriebssicher, einfache Verkabelung, wenig störanfällig, ersetzt Batterie oder Netzteil.
+</li></ul>
+<h3>Bitraten unkomprimiert (Rohsound / PCM)</h3>
+<ul>
+<li>Eine Audiodatei wird in sehr kurzen Abständen <strong>abgetastet</strong> (gesampelt) und <strong>quantisiert</strong>. Das Rohformat heißt <strong>PCM-Signal</strong>.
+</li>
+<li>Eine Audiodatei kann mehrere <strong>Kanäle</strong> haben. Stereo = 2 Mono-Kanäle, der Prozess läuft also zweimal.
+</li>
+<li><strong>Samplerate</strong> (Hz): wie oft pro Sekunde der Pegel abgetastet wird.
+</li>
+<li><strong>Quantisierung</strong> (Bit): wie viele Bit ein einzelner Sample-Wert belegt.
+</li>
+<li><strong>Bitrate</strong> (bit/s, bps): wie viele Bit pro Sekunde übertragen werden (oft fälschlich „Bandbreite“ genannt). Gilt z. B. für WAV, AIFF, PCM.
+</li></ul>
+<figure><img src="../img/2026-12-07_13-27_13-32-09_0310_0200_0660_0550.jpg" alt="MMTS: Bitrate-Formel und dezimale Präfixe" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Bitrate-Formel und dezimale Präfixe</figcaption></figure>
+<p class="">$$b_r = f_t \times Q \times n$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$b_r$</td><td>Bitrate</td><td>bit/s (bps)</td></tr>
+<tr><td>$f_t$</td><td>Abtastfrequenz</td><td>Hz</td></tr>
+<tr><td>$Q$</td><td>Quantisierung</td><td>Bit</td></tr>
+<tr><td>$n$</td><td>Anzahl Monokanäle</td><td>ohne Einheit</td></tr>
+</table>
+<ul>
+<li><strong>Dezimale Präfixe bei Bitraten:</strong> 1000 bit/s = 1 kbit/s, 1000 kbit/s = 1 Mbit/s, 1000 Mbit/s = 1 Gbit/s.
+</li></ul>
+<h3>Bitraten komprimiert</h3>
+<ul>
+<li>Komprimieren spart <strong>Speicherplatz</strong> und <strong>Bandbreite</strong>. Fachbegriff: <strong>Codierung</strong>, entweder <strong>verlustbehaftet</strong> (z. B. MP3) oder <strong>verlustfrei</strong>.
+</li>
+<li>Die Stärke wird mit dem <strong>Kompressionsfaktor K</strong> angegeben und einfach mit der unkomprimierten Bitrate multipliziert.
+</li>
+<li>Bei MP3 hängt K von den Einstellungen ab. Mit <strong>K = 1/10</strong> ist die Qualität noch akzeptabel.
+</li></ul>
+<figure><img src="../img/2026-12-07_13-27_13-36-56_0310_0220_0660_0530.jpg" alt="MMTS: Formel mit Kompressionsfaktor K" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Formel mit Kompressionsfaktor K</figcaption></figure>
+<p class="">$$b_r = f_t \times Q \times n \times K$$</p>
+<h3>Datengrößen</h3>
+<ul>
+<li>Dateigröße = Bitrate × Dauer. Ergebnis in <strong>Bit</strong>, für Byte durch <strong>8</strong> teilen.
+</li>
+<li><strong>Binäre Präfixe bei Dateigrößen:</strong> 8 Bit = 1 Byte, 1024 Byte = 1 KB, 1024 KB = 1 MB, 1024 MB = 1 GB, 1024 GB = 1 TB.
+</li></ul>
+<figure><img src="../img/2026-12-07_13-27_13-51-48_0310_0240_0640_0440.jpg" alt="MMTS: Datengrößen, binäre Präfixe und Formel" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Datengrößen, binäre Präfixe und Formel</figcaption></figure>
+<p class="">$$F_s = b_r \times t$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$F_s$</td><td>Datengröße</td><td>Byte</td></tr>
+<tr><td>$b_r$</td><td>Bitrate</td><td>bit/s</td></tr>
+<tr><td>$t$</td><td>Zeit</td><td>s</td></tr>
+</table>
+</section>
+<section id="a3" class="karte rechnen"><h2><span class="sym">🧮</span>Rechenwege</h2>
+<h3>Beispiel 1: Bitrate WAV (unkomprimiert)</h3>
+<ol>
+<li><strong>Gegeben:</strong> Stereo ($n = 2$), $f_t = 44{,}1\,\text{kHz} = 44\,100\,\text{Hz}$, $Q = 16\,\text{Bit}$
+</li>
+<li><strong>Gesucht:</strong> Bitrate $b_r$
+</li>
+<li><strong>Formel:</strong> $b_r = f_t \times Q \times n$
+</li>
+<li><strong>Einsetzen:</strong> $b_r = 44\,100\,\text{Hz} \times 16\,\text{Bit} \times 2$
+</li>
+<li><strong>Ergebnis:</strong> $b_r = 1\,411\,200\,\text{bit/s} = 1411{,}2\,\text{kbit/s} \approx 1{,}411\,\text{Mbit/s}$
+</li>
+<li><strong>Warum?</strong> Pro Sekunde 44 100 Werte, jeder mit 16 Bit, und das für 2 Kanäle. Bei Bitraten wird dezimal umgerechnet (÷ 1000).
+</li></ol>
+<h3>Beispiel 2: Bitrate MP3 (komprimiert)</h3>
+<ol>
+<li><strong>Gegeben:</strong> Stereo ($n = 2$), $f_t = 44{,}1\,\text{kHz}$, $Q = 16\,\text{Bit}$, $K = 0{,}136 \approx \frac{1}{7{,}35}$
+</li>
+<li><strong>Gesucht:</strong> Bitrate $b_r$ der MP3
+</li>
+<li><strong>Formel:</strong> $b_r = f_t \times Q \times n \times K$
+</li>
+<li><strong>Einsetzen:</strong> $b_r = 44{,}1\,\text{kHz} \times 16\,\text{Bit} \times 2 \times 0{,}136$
+</li>
+<li><strong>Ergebnis:</strong> $b_r \approx 191{,}92\,\text{kbit/s}$ (mit genau $\frac{1}{7{,}35}$: $192\,\text{kbit/s}$)
+</li>
+<li><strong>Warum?</strong> Die MP3 ist einfach die WAV-Bitrate (1411,2 kbit/s) mal K. 192 kbit/s ist eine typische MP3-Bitrate.
+</li></ol>
+<h3>Beispiel 3: CD-Sammlung Rippen – A) Speicherbedarf</h3>
+<ol>
+<li><strong>Gegeben:</strong> 200 CDs, je 70 min, CD-Norm (Red Book): 44 100 Hz, 16 Bit, Stereo; Reserve 10 %
+</li>
+<li><strong>Gesucht:</strong> Speicherbedarf $F_s$
+</li>
+<li><strong>Formel:</strong> $F_s = b_r \times t$, dann ÷ 8 (Byte) und ÷ 1024 pro Stufe
+</li>
+<li><strong>Einsetzen:</strong>
+<ul>
+<li>$t = 70 \times 60\,\text{s} = 4200\,\text{s}$
+</li>
+<li>$b_r = 1\,411\,200\,\text{bit/s}$ (aus Beispiel 1)
+</li>
+<li>Pro CD: $F_s = 1\,411\,200 \times 4200 = 5\,927\,040\,000\,\text{Bit} = 740\,880\,000\,\text{Byte} \approx 706{,}56\,\text{MB}$
+</li>
+<li>200 CDs: $740\,880\,000 \times 200 = 148\,176\,000\,000\,\text{Byte} \approx 138{,}0\,\text{GB}$
+</li>
+<li>Mit 10 % Reserve: $138{,}0\,\text{GB} \times 1{,}1$
+</li></ul>
+</li>
+<li><strong>Ergebnis:</strong> $F_s \approx 151{,}8\,\text{GB}$
+</li>
+<li><strong>Warum?</strong> Zuerst die Zeit in Sekunden, dann Bit <span class='pfeil'>→</span> Byte (÷ 8), dann binär umrechnen (÷ 1024 für KB, MB, GB). Die Reserve kommt am Schluss als Faktor 1,1 dazu.
+</li></ol>
+<h3>Beispiel 4: CD-Sammlung Rippen – B) Reicht die Festplatte?</h3>
+<ol>
+<li><strong>Gegeben:</strong> Bedarf ≈ 151,8 GB, Festplatte 100 GB
+</li>
+<li><strong>Gesucht:</strong> Reicht der Platz?
+</li>
+<li><strong>Formel:</strong> Vergleich Bedarf ≤ Festplatte
+</li>
+<li><strong>Einsetzen:</strong> $151{,}8\,\text{GB} &gt; 100\,\text{GB}$
+</li>
+<li><strong>Ergebnis:</strong> <strong>Nein</strong>, es fehlen ca. 52 GB.
+</li>
+<li><strong>Warum?</strong> Unkomprimiertes WAV braucht pro CD rund 700 MB.
+</li></ol>
+<h3>Beispiel 5: CD-Sammlung Rippen – C) Mit MP3?</h3>
+<ol>
+<li><strong>Gegeben:</strong> Bedarf WAV ≈ 151,8 GB, MP3 mit $K = 0{,}136$
+</li>
+<li><strong>Gesucht:</strong> Speicherbedarf als MP3
+</li>
+<li><strong>Formel:</strong> $F_{s,MP3} = F_{s,WAV} \times K$
+</li>
+<li><strong>Einsetzen:</strong> $151{,}8\,\text{GB} \times 0{,}136$
+</li>
+<li><strong>Ergebnis:</strong> $F_{s,MP3} \approx 20{,}6\,\text{GB}$, <strong>die 100-GB-Festplatte reicht</strong>.
+</li>
+<li><strong>Warum?</strong> K wirkt auf die Bitrate und damit genauso auf die Dateigröße. MP3 ist rund 7,35-mal kleiner.
+</li></ol>
+<figure><img src="../img/2026-12-07_13-27_13-53-03_0310_0300_0650_0530.jpg" alt="MMTS: Aufgabe CD-Sammlung Rippen" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Aufgabe CD-Sammlung Rippen</figcaption></figure>
+</section>
+<section id="a4" class="karte beispiele"><h2><span class="sym">💡</span>Beispiele</h2>
+<ul>
+<li><strong>Bitrate WAV:</strong> 44,1 kHz × 16 Bit × 2 = 1411,2 kbit/s ≈ 1,411 Mbit/s.
+</li>
+<li><strong>Bitrate MP3:</strong> 44,1 × 16 × 2 × 0,136 = 191,92 kbit/s (deine Eingabe im MMTS):
+<figure><img src="../img/2026-12-07_13-27_13-45-00_0310_0260_0660_0320.jpg" alt="Deine Rechnung zur MP3-Bitrate" loading="lazy" onclick="gross(this)"><figcaption>Deine Rechnung zur MP3-Bitrate</figcaption></figure>
+</li>
+<li><strong>CD-Sammlung Rippen:</strong> A) ≈ 151,8 GB (mit Reserve), B) nein, C) ja, als MP3 nur ≈ 20,6 GB.
+</li></ul>
+</section>
+<section id="a5" class="karte aufgaben"><h2><span class="sym">📌</span>Aufgaben &amp; Termine</h2>
+<ul>
+<li>Frage <strong>Phantomspeisung</strong> (MMTS 29/34): eingereicht am 07.12.2026 ✅
+</li>
+<li><strong>Bitrate WAV</strong> und <strong>Bitrate MP3</strong>: Antworten im MMTS eingetragen.
+</li>
+<li><strong>CD-Sammlung Rippen</strong> (A, B, C): erst Teil A begonnen („70 min = 4200 s“), <strong>noch fertig machen und einreichen</strong>.
+</li></ul>
+</section>
+<section id="a6" class="karte offen"><h2><span class="sym">❓</span>Offene Fragen</h2>
+<ul>
+<li>Die CD-Aufgabe wurde in der Stunde nicht fertig. Die Lösungen oben sind nachgerechnet: mit dem Lehrer vergleichen, ob die 10 % Reserve so gemeint ist und ob mit 1024 (binär) gerechnet werden soll (laut MMTS ja).
+</li>
+<li>Die Tonaufnahme war fast nicht verständlich. Der Inhalt stammt aus den MMTS-Seiten.
+</li></ul>
+</section>
+<section id="a7" class="karte karten"><h2><span class="sym">🃏</span>Lernkarten</h2>
+<ul>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was ist Phantomspeisung?</strong></div><div class="a">Eine Gleichspannung (meist +48 V) für Kondensatormikrofone, die über das symmetrische XLR-Kabel mitgeschickt wird.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Warum stört die Phantomspeisung das Audiosignal nicht?</strong></div><div class="a">Sie liegt gleich hoch auf Pin 2 und Pin 3. Bei der Subtraktion im Empfänger fällt sie weg.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Formel für die unkomprimierte Bitrate?</strong></div><div class="a">$b_r = f_t \times Q \times n$</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Bitrate einer Audio-CD (44,1 kHz, 16 Bit, Stereo)?</strong></div><div class="a">1411,2 kbit/s</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was macht der Kompressionsfaktor K?</strong></div><div class="a">Er wird mit der unkomprimierten Bitrate multipliziert, z. B. K = 0,136 ergibt bei MP3 ca. 192 kbit/s.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Formel für die Dateigröße?</strong></div><div class="a">$F_s = b_r \times t$ (Bit), durch 8 ergibt Byte.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Dezimal oder binär?</strong></div><div class="a">Bitraten dezimal (1000), Dateigrößen binär (1024).</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie viel Platz braucht eine 70-Minuten-CD als WAV?</strong></div><div class="a">ca. 706,56 MB</div>
+</li></ul>
+</section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
+<div id="zoom" onclick="this.style.display='none'"><img></div><script>
+function gross(i){const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.style.display='flex'}
+// ---- "Nicht verstanden": markieren -> gelb merken -> Claude erklaert
+const SCHLUESSEL='nv:'+location.pathname, main=document.querySelector('main'), knopf=document.getElementById('nvknopf');
+const INFO=document.body.dataset;
+function laden(){try{return JSON.parse(localStorage.getItem(SCHLUESSEL)||'[]')}catch(e){return[]}}
+function speichern(l){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(l))}catch(e){}}
+function umfeld(text){const t=[...main.querySelectorAll('section')].map(x=>x.innerText).join('\n'),i=t.indexOf(text);
+  if(i<0)return'';return t.slice(Math.max(0,i-350),Math.min(t.length,i+text.length+350)).replace(/\s+/g,' ')}
+function claudeFragen(text){
+  const frage='Ich bin Berufsschüler. Fach: '+INFO.fach+', Thema: '+INFO.thema+'.\n'+
+   'In meinen Notizen verstehe ich diese Stelle nicht:\n„'+text+'“\n\n'+
+   'Zusammenhang aus meinen Notizen:\n„…'+umfeld(text).slice(0,900)+'…“\n\n'+
+   'Erklär mir das bitte genauer und einfach, Schritt für Schritt, mit einem Beispiel aus dem Alltag oder der Technik. '+
+   'Wenn eine Rechnung dabei ist, rechne sie mit allen Zwischenschritten vor. Stell mir am Ende eine kurze Kontrollfrage, ob ich es verstanden habe.';
+  window.open('https://claude.ai/new?q='+encodeURIComponent(frage),'_blank');
+}
+function bereichMarkieren(r,text){  // alle Textstuecke im Bereich gelb einfaerben (auch ueber fett/kursiv hinweg)
+  const knoten=[],w=document.createTreeWalker(r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){if(r.intersectsNode(n)&&n.data.trim())knoten.push(n)}
+  knoten.forEach(n=>{let s=0,e=n.data.length;if(n===r.startContainer)s=r.startOffset;if(n===r.endContainer)e=r.endOffset;if(s>=e)return;
+    const mitte=n.splitText(s);mitte.splitText(e-s);const m=document.createElement('mark');m.className='nv';m.dataset.t=text;
+    m.title='Nicht verstanden – klicken zum Erklären';m.onclick=()=>claudeFragen(text);mitte.replaceWith(m);m.appendChild(mitte)});
+}
+function einfaerben(text){  // gespeicherte Stelle wiederfinden
+  const sel=window.getSelection();sel.removeAllRanges();
+  const r0=document.createRange();r0.setStart(main,0);r0.collapse(true);sel.addRange(r0);
+  if(window.find&&window.find(text,false,false,false,false,false,false)){const r=sel.getRangeAt(0).cloneRange();sel.removeAllRanges();
+    if(main.contains(r.commonAncestorContainer)){bereichMarkieren(r,text);return true}}
+  sel.removeAllRanges();return false}
+function liste(){
+  let s=document.getElementById('meinefragen');const l=laden();
+  if(!l.length){if(s)s.remove();return}
+  if(!s){s=document.createElement('section');s.id='meinefragen';s.className='karte fragen';main.appendChild(s)}
+  s.innerHTML='<h2><span class="sym">🟨</span>Meine markierten Stellen</h2><ul>'+l.map((t,i)=>'<li>„'+t.replace(/</g,'&lt;')+'“'+
+   '<button class="erk" data-i="'+i+'">Nochmal erklären</button><button class="weg" data-i="'+i+'">Verstanden ✓</button></li>').join('')+'</ul>';
+  s.querySelectorAll('.erk').forEach(b=>b.onclick=()=>claudeFragen(laden()[b.dataset.i]));
+  s.querySelectorAll('.weg').forEach(b=>b.onclick=()=>{const l=laden(),t=l.splice(b.dataset.i,1)[0];speichern(l);
+    document.querySelectorAll('mark.nv').forEach(m=>{if(m.dataset.t===t)m.replaceWith(...m.childNodes)});main.normalize();liste()});
+}
+document.addEventListener('mouseup',e=>{
+  if(e.target===knopf)return;
+  setTimeout(()=>{const sel=window.getSelection();
+    if(sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0),B=/[\wÄÖÜäöüß]/;  // auf ganze Woerter erweitern
+      if(r.startContainer.nodeType===3){let i=r.startOffset;while(i>0&&B.test(r.startContainer.data[i-1]))i--;r.setStart(r.startContainer,i)}
+      if(r.endContainer.nodeType===3){let i=r.endOffset;const d=r.endContainer.data;while(i<d.length&&B.test(d[i]))i++;r.setEnd(r.endContainer,i)}}
+    const text=sel.toString().trim();
+    if(text.length<3||!main.contains(sel.anchorNode)){knopf.style.display='none';return}
+    const r=sel.getRangeAt(0).getBoundingClientRect();
+    knopf.style.left=(window.scrollX+r.left)+'px';knopf.style.top=(window.scrollY+r.bottom+8)+'px';knopf.style.display='block';
+    knopf.dataset.text=text.slice(0,400);letzterBereich=sel.getRangeAt(0).cloneRange()},10)});
+let letzterBereich=null;
+knopf.onmousedown=e=>e.preventDefault();
+knopf.onclick=()=>{const text=knopf.dataset.text;knopf.style.display='none';
+  const l=laden();if(!l.includes(text)){l.push(text);speichern(l)}
+  if(letzterBereich)bereichMarkieren(letzterBereich,text);window.getSelection().removeAllRanges();liste();claudeFragen(text)};
+laden().forEach(einfaerben);liste();
+</script></body></html>
