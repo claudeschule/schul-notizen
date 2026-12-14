@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">GS · Grundlagen und Schaltungstechnik</span>
 <h1>Gemischte Schaltung</h1><p class="meta">08.12.2026 · 38 Min. · Lernpfad 4-1 „Gemischte Schaltung“ und „Übung 1“ (MMTS / Isyflow, Seite 55–57/74)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a><a href="#a9">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -224,6 +224,28 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Woran erkennt man eine Parallelschaltung im Schaltbild?</strong></div><div class="a">Beide Enden jedes Widerstands hängen an denselben zwei Knoten (A und B).</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Ist eine schräg oder verdreht gezeichnete Leitung ohne Abzweig parallel?</strong></div><div class="a">Nein, ohne Abzweig fließt derselbe Strom nacheinander: seriell.</div>
+</li></ul>
+</section>
+<section id="a9" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Formeln (nur Buchstaben)</h3>
+<ul>
+<li>$I_{R1} = I_{R2} + I_{R3}$  |  $I_{R2} = I_{R1} - I_{R3}$  |  $I_{R3} = I_{R1} - I_{R2}$
+</li>
+<li>$U_{R2} = U_{R3}$  |  $U = U_{R1} + U_{R3}$  |  $U_{R1} = U - U_{R3}$  |  $U_{R3} = U - U_{R1}$
+</li>
+<li>$R_{23} = \frac{R_2 \cdot R_3}{R_2 + R_3}$  |  $R_2 = \frac{R_{23} \cdot R_3}{R_3 - R_{23}}$  |  $R_3 = \frac{R_{23} \cdot R_2}{R_2 - R_{23}}$
+</li>
+<li>$R_G = R_1 + R_{23}$  |  $R_1 = R_G - R_{23}$  |  $R_{23} = R_G - R_1$
+</li>
+<li>$U = R \cdot I$  |  $I = \frac{U}{R}$  |  $R = \frac{U}{I}$
+</li></ul>
+<h3>Merken</h3>
+<ul>
+<li><strong>Gemischt</strong> = Reihen- und Parallelteile. Von innen nach außen zusammenfassen.
+</li>
+<li>Ob seriell oder parallel, entscheiden die <strong>Knoten</strong>, nicht wie die Linien gezeichnet sind.
+</li>
+<li><strong>Seriell:</strong> keine Abzweigung, gleicher Strom. <strong>Parallel:</strong> an denselben zwei Knoten, gleiche Spannung.
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>

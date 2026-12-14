@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">AU · Audiotechnik</span>
 <h1>Symmetrische und asymmetrische Signalübertragung</h1><p class="meta">07.12.2026 · 18 Min. · Kapitel 6 „Audioschnittstellen“ (MMTS / Isyflow)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a><a href="#a8">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -174,6 +174,18 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Welches Bauteil teilt das Signal in + und − auf?</strong></div><div class="a">Ein Übertrager (Trafo) oder eine Symmetrier-Schaltung.</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Typischer symmetrischer Stecker?</strong></div><div class="a">XLR (3-polig: Hot, Cold, Masse).</div>
+</li></ul>
+</section>
+<section id="a8" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Merken</h3>
+<ul>
+<li><strong>Asymmetrisch:</strong> 1 Signalleiter (Hot) + Masse. Störung landet auf dem Signal und kommt mit an. Klinke mono, Cinch.
+</li>
+<li><strong>Symmetrisch:</strong> 2 Leitungen, <strong>gleiche Amplitude, gegenphasig</strong> (+Signal / −Signal). XLR, Klinke TRS.
+</li>
+<li>Störung wirkt auf <strong>beide Leitungen gleich</strong> <span class='pfeil'>→</span> Empfänger <strong>subtrahiert</strong> <span class='pfeil'>→</span> Störung fällt weg.
+</li>
+<li>Aufteilen in +/−: Übertrager. Am Ende: Differenzverstärker oder Übertrager. Schirm/GND = Bezugspunkt.
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>

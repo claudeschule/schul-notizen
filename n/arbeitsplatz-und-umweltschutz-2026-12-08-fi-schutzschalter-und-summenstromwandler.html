@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">AS · Arbeitsplatz und Umweltschutz</span>
 <h1>FI-Schutzschalter und Summenstromwandler</h1><p class="meta">08.12.2026 · 43 Min. · Kapitel „40 Elektrosicherheit“: 43 Trenntransformator v2, 44 Fehlerstromschalter (MMTS / Isyflow, Video „Wie funktioniert ein FI-Schutzschalter?“)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a><a href="#a9">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -330,6 +330,26 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie stellt man $I_\Delta = I_{hin} - I_{zur}$ nach $I_{zur}$ um?</strong></div><div class="a">$I_{zur} = I_{hin} - I_\Delta$</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was braucht es, damit Strom durch den Körper fließt?</strong></div><div class="a">Eine Berührungsspannung und einen geschlossenen Stromkreis über den Körper.</div>
+</li></ul>
+</section>
+<section id="a9" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Formeln (nur Buchstaben)</h3>
+<ul>
+<li>$I_\Delta = I_{hin} - I_{zur}$  |  $I_{hin} = I_{zur} + I_\Delta$  |  $I_{zur} = I_{hin} - I_\Delta$
+</li></ul>
+<h3>Merken</h3>
+<ul>
+<li><strong>Hin = Zurück.</strong> Summenstromwandler: gleiche Ströme <span class='pfeil'>→</span> Magnetfelder heben sich auf <span class='pfeil'>→</span> keine Spannung in der Spule.
+</li>
+<li>Fehlerstrom (über Mensch zur Erde) <span class='pfeil'>→</span> Feld bleibt <span class='pfeil'>→</span> Auslöser <span class='pfeil'>→</span> Schaltschloss trennt in <strong>Millisekunden</strong>.
+</li>
+<li><strong>Bemessungsfehlerstrom $I_{\Delta n}$:</strong> 10 mA Medizin · <strong>30 mA Personenschutz</strong> (max. 0,3 s) · 300 mA Brandschutz.
+</li>
+<li>Aufbau: Summenstromwandler, Auslöser, Schaltschloss, Prüftaste (T), Klemmen. Prüftaste <strong>halbjährlich</strong> drücken.
+</li>
+<li>FI löst aus: alle Geräte ausstecken <span class='pfeil'>→</span> FI einschalten <span class='pfeil'>→</span> Geräte <strong>einzeln</strong> anschließen.
+</li>
+<li>Für Körperstrom braucht es zuerst eine <strong>Berührungsspannung</strong>.
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>

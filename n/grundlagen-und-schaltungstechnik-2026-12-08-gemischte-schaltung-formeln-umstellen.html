@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">GS · Grundlagen und Schaltungstechnik</span>
 <h1>Gemischte Schaltung: Formeln umstellen</h1><p class="meta">08.12.2026 · 43 Min. · Lernpfad 4-1, „Übung 2 – Übungsaufgaben gemischte Schaltung mit drei Widerständen“, Übung 3 und 4 (MMTS / Isyflow)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a><a href="#a8">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -252,6 +252,28 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Woran erkennt man einen Rechenfehler beim Parallelteil?</strong></div><div class="a">$R_{12}$ muss kleiner sein als jeder einzelne Parallelwiderstand.</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Warum kombiniert man auf einer Platine Widerstände?</strong></div><div class="a">Weil der passende Wert oder die nötige Verlustleistung als einzelnes Bauteil oft fehlt.</div>
+</li></ul>
+</section>
+<section id="a8" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Formeln (nur Buchstaben)</h3>
+<ul>
+<li>$R_g = R_{12} + R_3$  |  $R_{12} = R_g - R_3$  |  $R_3 = R_g - R_{12}$
+</li>
+<li>$R_{12} = \frac{R_1 \cdot R_2}{R_1 + R_2}$  |  $R_1 = \frac{R_{12} \cdot R_2}{R_2 - R_{12}}$  |  $R_2 = \frac{R_{12} \cdot R_1}{R_1 - R_{12}}$
+</li>
+<li>$R_2 = \frac{1}{\frac{1}{R_g - R_3} - \frac{1}{R_1}}$  |  $R_1 = \frac{1}{\frac{1}{R_g - R_3} - \frac{1}{R_2}}$
+</li>
+<li>$U = R \cdot I$  |  $I = \frac{U}{R}$  |  $R = \frac{U}{I}$
+</li>
+<li>$P = U \cdot I$  |  $U = \frac{P}{I}$  |  $I = \frac{P}{U}$
+</li></ul>
+<h3>Merken</h3>
+<ul>
+<li><strong>Umstellen = Waage:</strong> jeden Schritt auf <strong>beiden Seiten</strong> machen. Zuerst das Äußerste weg (z. B. $-R_3$), dann <strong>Kehrwert</strong> bilden.
+</li>
+<li>Kontrolle: $R_{12}$ ist immer <strong>kleiner</strong> als der kleinste Parallelwiderstand.
+</li>
+<li>Teilspannungen im Reihenzweig ergeben zusammen die Quellenspannung (Maschenregel).
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>

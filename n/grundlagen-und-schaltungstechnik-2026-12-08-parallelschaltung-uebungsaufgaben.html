@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">GS · Grundlagen und Schaltungstechnik</span>
 <h1>Parallelschaltung: Übungsaufgaben</h1><p class="meta">08.12.2026 · 36 Min. · Lernpfad 4-1 „Übungsaufgaben Parallelschaltung“ (MMTS / Isyflow, Seite 54/74)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a><a href="#a9">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -258,6 +258,28 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Ist $R_G$ größer oder kleiner als der kleinste Einzelwiderstand?</strong></div><div class="a">Immer kleiner.</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Durch welchen Widerstand fließt mehr Strom?</strong></div><div class="a">Durch den kleineren, weil $I = U / R$ bei gleicher Spannung.</div>
+</li></ul>
+</section>
+<section id="a9" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Formeln (nur Buchstaben)</h3>
+<ul>
+<li>$U = U_1 = U_2$
+</li>
+<li>$I_G = I_1 + I_2$  |  $I_1 = I_G - I_2$  |  $I_2 = I_G - I_1$
+</li>
+<li>$R_G = \frac{R_1 \cdot R_2}{R_1 + R_2}$  |  $R_1 = \frac{R_G \cdot R_2}{R_2 - R_G}$  |  $R_2 = \frac{R_G \cdot R_1}{R_1 - R_G}$
+</li>
+<li>$R_G = \frac{R}{n}$  |  $R = R_G \cdot n$  |  $n = \frac{R}{R_G}$
+</li>
+<li>$U = R \cdot I$  |  $I = \frac{U}{R}$  |  $R = \frac{U}{I}$
+</li></ul>
+<h3>Merken</h3>
+<ul>
+<li>Parallel: <strong>gleiche Spannung</strong> überall, Strom teilt sich auf (Knotenregel).
+</li>
+<li><strong>Kleinerer</strong> Widerstand <span class='pfeil'>→</span> <strong>größerer</strong> Teilstrom. $R_G$ ist immer kleiner als der kleinste Einzelwiderstand.
+</li>
+<li>Kontrolle: $I_G = \frac{U}{R_G}$ muss gleich $I_1 + I_2$ sein.
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>

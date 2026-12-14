@@ -59,7 +59,7 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
 <span class="chip">GS · Grundlagen und Schaltungstechnik</span>
 <h1>Gemischte Schaltung Übungsaufgaben</h1><p class="meta">08.12.2026 · 41 Min. · Lernpfad 4-1, „Übung 2 – Übungsaufgaben gemischte Schaltung mit drei Widerständen“ und „Übung 4“ (MMTS / Isyflow)</p></div></header>
-<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a></nav><main>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a><a href="#a8">• Zum Aufschreiben</a></nav><main>
 <div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
 <section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
 <ul>
@@ -264,6 +264,30 @@ mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cur
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Welche Spannung liegt bei einer Parallelschaltung an jedem Widerstand?</strong></div><div class="a">Die ganze Quellenspannung.</div>
 </li>
 <li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>12 V an 2 kΩ ∥ 2 kΩ ∥ 1 kΩ: Gesamtstrom?</strong></div><div class="a">6 mA + 6 mA + 12 mA = 24 mA, $R_g = 500\,\Omega$</div>
+</li></ul>
+</section>
+<section id="a8" class="karte "><h2><span class="sym">•</span>Zum Aufschreiben</h2>
+<h3>Formeln (nur Buchstaben)</h3>
+<ul>
+<li>$R_{12} = \frac{R_1 \cdot R_2}{R_1 + R_2}$  |  $R_1 = \frac{R_{12} \cdot R_2}{R_2 - R_{12}}$  |  $R_2 = \frac{R_{12} \cdot R_1}{R_1 - R_{12}}$
+</li>
+<li>$R_g = R_{12} + R_3$  |  $R_{12} = R_g - R_3$  |  $R_3 = R_g - R_{12}$
+</li>
+<li>$R_g = \frac{1}{\frac{1}{R_1} + \frac{1}{R_2} + \frac{1}{R_3}}$  |  $R_1 = \frac{1}{\frac{1}{R_g} - \frac{1}{R_2} - \frac{1}{R_3}}$ (für $R_2$, $R_3$ gleich)
+</li>
+<li>$I_g = I_1 + I_2 + I_3$  |  $I_1 = I_g - I_2 - I_3$ (für $I_2$, $I_3$ gleich)
+</li>
+<li>$U = U_1 = U_2 = U_3$
+</li>
+<li>$U = R \cdot I$  |  $I = \frac{U}{R}$  |  $R = \frac{U}{I}$
+</li></ul>
+<h3>Merken</h3>
+<ul>
+<li><strong>Zuerst Parallelteil</strong> zusammenfassen, <strong>dann Reihenteil</strong> addieren. Fehlt ein Einzelwiderstand: rückwärts rechnen und umstellen.
+</li>
+<li>$R_{12}$ ist immer <strong>kleiner</strong> als der kleinste der beiden Widerstände.
+</li>
+<li>Parallel: an jedem Widerstand die <strong>ganze Spannung</strong>, die Ströme <strong>addieren</strong> sich.
 </li></ul>
 </section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
 <div id="zoom" onclick="this.style.display='none'"><img></div><script>
