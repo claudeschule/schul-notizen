@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Verdeckungseffekt und Redundanz-Reduktion – Audiotechnik</title>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><style>
+:root{--f:#7c3aed;--bg:#f6f7fb;--k:#fff;--t:#1f2330;--g:#6b7280;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;font-size:17px}
+header{background:linear-gradient(135deg,var(--f),#111827);color:#fff;padding:34px 24px 30px}
+header .in{max-width:1180px;margin:auto}
+header .chip{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.5px}
+header h1{margin:10px 0 6px;font-size:32px;line-height:1.2}
+header .meta{opacity:.85;margin:0}
+header a{color:#fff;opacity:.8;font-size:14px;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:28px 24px 80px}
+nav{position:sticky;top:20px;align-self:start;background:var(--k);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+nav b{font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:var(--t);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--bg);color:var(--f)}
+main{min-width:0}
+.karte{background:var(--k);border-radius:var(--r);padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:5px solid #e5e7eb}
+.karte h2{margin:0 0 12px;font-size:23px;display:flex;align-items:center;gap:10px}
+.sym{font-size:22px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--f)}
+.wichtig{border-top-color:#f59e0b;background:#fffbeb}
+.ablauf{border-top-color:var(--f)}.notizen{border-top-color:#3b82f6}.rechnen{border-top-color:#8b5cf6}
+.beispiele{border-top-color:#10b981}.aufgaben{border-top-color:#ef4444}.offen{border-top-color:#9ca3af}.karten{border-top-color:#ec4899}
+strong{color:#111}.wichtig li{margin:6px 0}
+.info{background:#eef4ff;border-left:5px solid #3b82f6;padding:12px 16px;border-radius:10px;margin:14px 0}
+.rechnen ol{counter-reset:s;list-style:none;padding-left:0}
+.rechnen ol>li{counter-increment:s;position:relative;padding:8px 12px 8px 48px;margin:6px 0;background:#f5f3ff;border-radius:10px}
+.rechnen ol>li::before{content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ablauf ul,.ablauf ol{list-style:none;padding-left:0;border-left:3px solid var(--f);margin-left:8px}
+.ablauf li{position:relative;padding:4px 0 10px 22px}
+.ablauf li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--f)}
+.zeit{display:inline-block;font-weight:700;color:var(--f);margin-right:10px;font-variant-numeric:tabular-nums}
+.karten ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lk{background:#fdf2f8;border-radius:12px;padding:14px;cursor:pointer;min-height:96px;border:2px solid #fbcfe8;transition:.2s}
+.lk:hover{transform:translateY(-2px)}.lk .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #f9a8d4;color:#9d174d}
+.lk.offen .a{display:block}.lk .f{font-weight:600}.lk::after{content:"antippen zum Umdrehen";display:block;font-size:11px;color:#be185d;margin-top:6px;opacity:.6}
+.lk.offen::after{content:""}
+figure{margin:16px 0;background:#f9fafb;border-radius:12px;padding:10px;border:1px solid #eef0f3}
+figure img{width:100%;border-radius:8px;cursor:zoom-in;display:block}
+figcaption{font-size:14px;color:var(--g);padding:8px 4px 2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}th{background:#f3f4f6}
+code{background:#f3f4f6;padding:1px 6px;border-radius:6px;font-size:.92em}
+.pfeil{color:var(--f);font-weight:700}hr{border:0;border-top:1px solid #e5e7eb;margin:20px 0}
+.quelle{color:var(--g);font-size:13px;text-align:center}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:95vw;max-height:92vh;border-radius:8px}
+mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cursor:pointer;padding:0 1px}
+#nvknopf{position:absolute;display:none;z-index:8;background:#111827;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#nvknopf:hover{background:#f59e0b;color:#111}
+.fragen{border-top-color:#f59e0b}.fragen li{margin:8px 0}.fragen button{margin-left:8px;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font:13px "Segoe UI",sans-serif}
+.fragen .erk{background:#111827;color:#fff}.fragen .weg{background:#e5e7eb}
+.tipp{font-size:14px;color:var(--g);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:18px;border:1px dashed #d1d5db}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav,#zoom{display:none}.wrap{display:block}.karte{box-shadow:none;break-inside:avoid}.lk .a{display:block}}
+</style></head>
+<body data-fach="Audiotechnik" data-thema="Verdeckungseffekt und Redundanz-Reduktion">
+<header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
+<span class="chip">AU · Audiotechnik</span>
+<h1>Verdeckungseffekt und Redundanz-Reduktion</h1><p class="meta">14.12.2026 · 6 Min. · Kapitel 7 „Stereo Audio Formate“ <span class='pfeil'>→</span> Bitraten / Algorithmen / Verdeckungseffekt (MMTS / Isyflow)</p></div></header>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">📌 Aufgaben &amp; Termine</a><a href="#a6">❓ Offene Fragen</a><a href="#a7">🃏 Lernkarten</a></nav><main>
+<div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
+<section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
+<ul>
+<li><strong>Kompression (Codierung)</strong> spart Platz und Bandbreite. Sie ist entweder <strong>verlustfrei</strong> oder <strong>verlustbehaftet</strong>.
+</li>
+<li><strong>Redundanz-Reduktion (verlustfrei):</strong> Überflüssige Daten werden entfernt oder effizienter dargestellt, das Original lässt sich zu <strong>100 %</strong> wiederherstellen. Verfahren: <strong>Lauflängen-Codierung</strong> und <strong>Entropie-Codierung</strong>.
+</li>
+<li><strong>Irrelevanz-Reduktion (verlustbehaftet):</strong> Was das Ohr sowieso nicht hört, wird weggelassen.
+</li>
+<li><strong>Verdeckungseffekt (Maskierung):</strong> Ein <strong>lauter</strong> Ton macht <strong>leisere</strong> Töne in seiner Frequenz-Nähe <strong>unhörbar</strong>. Diese <strong>irrelevanten</strong> Frequenzen werden bei <strong>MP3</strong> und <strong>AAC</strong> nicht gespeichert.
+</li>
+<li>Der <strong>Kompressionsfaktor K</strong> wird mit der unkomprimierten Bitrate <strong>multipliziert</strong>.
+</li></ul>
+</section>
+<section id="a1" class="karte ablauf"><h2><span class="sym">🎬</span>Ablauf der Stunde</h2>
+<ul>
+<li class="zl"><span class="zeit">13:36</span>MMTS, Kapitel <em>7. Stereo Audio Formate <span class='pfeil'>→</span> Bitraten</em>: eingereichte Lösung „Bitrate WAV“ (vom 07.12.) und Abschnitt „Bitraten komprimiert“ angeschaut
+</li>
+<li class="zl"><span class="zeit">13:37</span>Seite <em>Algorithmen</em>: Redundanz-Reduktion gelesen
+</li>
+<li class="zl"><span class="zeit">13:47</span>Seite <em>Verdeckungseffekt</em>: Erklärung und zwei neue Aufgaben
+</li>
+<li class="zl"><span class="zeit">13:58</span>Aufgaben zum Verdeckungseffekt (Seite 33/34) nochmals geöffnet, noch nichts eingetragen
+</li></ul>
+</section>
+<section id="a2" class="karte notizen"><h2><span class="sym">📒</span>Notizen</h2>
+<h3>Bitraten komprimiert</h3>
+<p class="">Durch die Kompression von Audiodateien wird Platz gespart und die Bandbreite für die Übertragung reduziert. Fachlich heißt das <strong>Codierung</strong>.</p>
+<div class="info"><strong>Definition:</strong> Der <strong>Kompressionsfaktor K</strong> gibt die Stärke der Komprimierung an. Er wird mit der unkomprimierten Bitrate multipliziert.</div>
+<p class="">$$R_{komp} = K \cdot R_{unkomp} \quad \text{(komprimierte Bitrate in bit/s)}$$ $$K = \frac{R_{komp}}{R_{unkomp}} \quad \text{(Kompressionsfaktor, ohne Einheit)}$$ $$R_{unkomp} = \frac{R_{komp}}{K} \quad \text{(unkomprimierte Bitrate in bit/s)}$$</p>
+<p class="">Unkomprimierte Bitrate: $$R = f \cdot n \cdot k \quad \text{(Bitrate in bit/s)}$$ $$f = \frac{R}{n \cdot k} \quad \text{(Abtastfrequenz in Hz)}$$ $$n = \frac{R}{f \cdot k} \quad \text{(Bittiefe in Bit)}$$ $$k = \frac{R}{f \cdot n} \quad \text{(Anzahl Kanäle, ohne Einheit)}$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$R$, $R_{unkomp}$</td><td>unkomprimierte Bitrate</td><td>bit/s</td></tr>
+<tr><td>$R_{komp}$</td><td>komprimierte Bitrate</td><td>bit/s</td></tr>
+<tr><td>$K$</td><td>Kompressionsfaktor</td><td>–</td></tr>
+<tr><td>$f$</td><td>Abtastfrequenz</td><td>Hz</td></tr>
+<tr><td>$n$</td><td>Bittiefe</td><td>Bit</td></tr>
+<tr><td>$k$</td><td>Anzahl Kanäle</td><td>–</td></tr>
+</table>
+<h3>Algorithmen: verlustfrei und verlustbehaftet</h3>
+<figure><img src="../img/2026-12-14_13-25_13-38-00_0310_0330_0660_0660.jpg" alt="MMTS: Algorithmen, Redundanz-Reduktion" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Algorithmen, Redundanz-Reduktion</figcaption></figure>
+<p class="">Die Codierung bzw. Kompression reduziert die <strong>Datenrate</strong>, ohne die <strong>subjektive Qualität</strong> merklich zu verschlechtern.</p>
+<div class="info"><strong>Definition:</strong> <strong>Redundanzen</strong> sind überflüssige Daten, die entfernt oder effizienter dargestellt werden können, <strong>ohne Information zu verlieren</strong>. Redundanz-Reduktion ist <strong>verlustfrei</strong>: Das Signal wird beim Decodieren <strong>exakt</strong> wiederhergestellt.</div>
+<ul>
+<li>Bekannte Verfahren: <strong>Lauflängen-Codierung</strong> und <strong>Entropie-Codierung</strong> (siehe Notiz „Abgabe CD-Sammlung und Aufgabe Algorithmen“).
+</li>
+<li><strong>Irrelevanz-Reduktion:</strong> Hier werden Anteile entfernt, die man nicht hört. Das ist <strong>verlustbehaftet</strong>, das Original kann nicht mehr exakt zurückgewonnen werden.
+</li></ul>
+<h3>Verdeckungseffekt</h3>
+<figure><img src="../img/2026-12-14_13-25_13-47-57_0310_0310_0660_0550.jpg" alt="MMTS: Verdeckungseffekt" loading="lazy" onclick="gross(this)"><figcaption>MMTS: Verdeckungseffekt</figcaption></figure>
+<div class="info"><strong>Definition:</strong> Beim <strong>Verdeckungseffekt</strong> maskiert ein lautes Schallereignis (z. B. ein Einzelton) ein leiseres Schallereignis in seiner <strong>frequenzmäßigen Umgebung</strong> und macht es dadurch <strong>unhörbar (irrelevant)</strong>.</div>
+<ul>
+<li>Bei der Datenreduktion werden diese maskierten, <strong>irrelevanten Frequenzen</strong> nicht gespeichert oder nicht übertragen <span class='pfeil'>→</span> große Einsparung an Daten.
+</li>
+<li>Die meisten Codierverfahren wie <strong>MP3</strong> und <strong>AAC</strong> nutzen den Verdeckungseffekt.
+</li>
+<li>Also: Verdeckungseffekt = Grundlage der <strong>Irrelevanz-Reduktion</strong>.
+</li></ul>
+</section>
+<section id="a3" class="karte rechnen"><h2><span class="sym">🧮</span>Rechenwege</h2>
+<h3>Beispiel 1: Bitrate WAV (deine eingereichte Lösung)</h3>
+<ol>
+<li><strong>Gegeben:</strong> Stereo ($k = 2$), $f = 44{,}1\,\text{kHz}$, $n = 16\,\text{Bit}$
+</li>
+<li><strong>Gesucht:</strong> Bitrate $R$
+</li>
+<li><strong>Formel:</strong> $R = f \cdot n \cdot k$ (Grundformel, schon nach $R$ aufgelöst)
+</li>
+<li><strong>Einsetzen:</strong> $R = 44{,}1\,\text{kHz} \cdot 16\,\text{Bit} \cdot 2$
+</li>
+<li><strong>Ergebnis:</strong> $R = 1411{,}2\,\text{kbit/s} \approx 1{,}411\,\text{Mbit/s}$
+</li>
+<li><strong>Warum?</strong> Pro Sekunde werden 44 100 Werte mit je 16 Bit gespeichert, und das für 2 Kanäle.
+</li></ol>
+</section>
+<section id="a4" class="karte beispiele"><h2><span class="sym">💡</span>Beispiele</h2>
+<ul>
+<li><strong>Verdeckung:</strong> Ein lauter Ton bei z. B. 1 kHz und ein viel leiserer Ton knapp daneben <span class='pfeil'>→</span> man hört nur den lauten. Der leise Ton muss in der MP3 nicht gespeichert werden.
+</li>
+<li><strong>Bitrate WAV:</strong> 44,1 kHz · 16 Bit · 2 = 1411,2 kbit/s (eingereicht am 07.12.2026 ✅).
+</li></ul>
+</section>
+<section id="a5" class="karte aufgaben"><h2><span class="sym">📌</span>Aufgaben &amp; Termine</h2>
+<ul>
+<li>[ ] MMTS Kapitel 7, Seite 33/34, Aufgabe „Verdeckungseffekt im Frequenzbereich“ – Grafik mit zwei Einzeltönen (laut und leise) im Frequenzspektrum erstellen und zeigen, wie der laute den leisen verdeckt
+</li>
+<li>[ ] MMTS Kapitel 7, Seite 33/34, Aufgabe „Verdeckungseffekt im menschlichen Ohr“ – Verdeckungseffekt erklären und die Stehwellen zweier Frequenzen mit unterschiedlicher Lautstärke in der Basilarmembran skizzieren
+</li>
+<li>[ ] MMTS Kapitel 7, Seite unbekannt, Aufgabe „Algorithmen“ – Feld war in dieser Aufnahme noch leer
+</li></ul>
+<figure><img src="../img/2026-12-14_13-25_13-58-45_0310_0270_0660_0680.jpg" alt="Die beiden offenen Aufgaben zum Verdeckungseffekt" loading="lazy" onclick="gross(this)"><figcaption>Die beiden offenen Aufgaben zum Verdeckungseffekt</figcaption></figure>
+<p class=""><em>Hilfe zum Ansatz (nicht im Unterricht erklärt):</em> Zeichne ein Spektrum (x-Achse Frequenz, y-Achse Pegel in dB) mit einem hohen Balken (lauter Ton) und einem kleinen Balken daneben. Um den lauten Ton herum eine „Glocke“ (<strong>Mithörschwelle</strong>) zeichnen: Alles, was unter dieser Kurve liegt, ist unhörbar. In der Basilarmembran erzeugt jede Frequenz an einer bestimmten Stelle eine Wanderwelle; die große Welle des lauten Tons überdeckt die kleine Welle des leisen Tons in der Nähe.</p>
+</section>
+<section id="a6" class="karte offen"><h2><span class="sym">❓</span>Offene Fragen</h2>
+<ul>
+<li>Das Transkript war unverständlich, Erklärungen des Lehrers fehlen. Der Text zur <strong>Irrelevanz-Reduktion</strong> auf MMTS war nur als Überschrift zu sehen.
+</li></ul>
+</section>
+<section id="a7" class="karte karten"><h2><span class="sym">🃏</span>Lernkarten</h2>
+<ul>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was ist der Unterschied zwischen Redundanz- und Irrelevanz-Reduktion?</strong></div><div class="a">Redundanz: überflüssige Daten weg, verlustfrei. Irrelevanz: Unhörbares weg, verlustbehaftet.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was ist der Verdeckungseffekt?</strong></div><div class="a">Ein lauter Ton macht leisere Töne in seiner Frequenz-Nähe unhörbar.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Welche Formate nutzen den Verdeckungseffekt?</strong></div><div class="a">MP3 und AAC.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Kann man ein Signal nach Redundanz-Reduktion exakt wiederherstellen?</strong></div><div class="a">Ja, zu 100 %.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Welche zwei Verfahren der Redundanz-Reduktion gibt es?</strong></div><div class="a">Lauflängen-Codierung und Entropie-Codierung.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie stellt man $R_{komp} = K \cdot R_{unkomp}$ nach $K$ um?</strong></div><div class="a">$K = \frac{R_{komp}}{R_{unkomp}}$</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Bitrate einer CD (Stereo, 44,1 kHz, 16 Bit)?</strong></div><div class="a">1411,2 kbit/s.</div>
+</li></ul>
+</section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
+<div id="zoom" onclick="this.style.display='none'"><img></div><script>
+function gross(i){const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.style.display='flex'}
+// ---- "Nicht verstanden": markieren -> gelb merken -> Claude erklaert
+const SCHLUESSEL='nv:'+location.pathname, main=document.querySelector('main'), knopf=document.getElementById('nvknopf');
+const INFO=document.body.dataset;
+function laden(){try{return JSON.parse(localStorage.getItem(SCHLUESSEL)||'[]')}catch(e){return[]}}
+function speichern(l){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(l))}catch(e){}}
+function umfeld(text){const t=[...main.querySelectorAll('section')].map(x=>x.innerText).join('\n'),i=t.indexOf(text);
+  if(i<0)return'';return t.slice(Math.max(0,i-350),Math.min(t.length,i+text.length+350)).replace(/\s+/g,' ')}
+function claudeFragen(text){
+  const frage='Ich bin Berufsschüler. Fach: '+INFO.fach+', Thema: '+INFO.thema+'.\n'+
+   'In meinen Notizen verstehe ich diese Stelle nicht:\n„'+text+'“\n\n'+
+   'Zusammenhang aus meinen Notizen:\n„…'+umfeld(text).slice(0,900)+'…“\n\n'+
+   'Erklär mir das bitte genauer und einfach, Schritt für Schritt, mit einem Beispiel aus dem Alltag oder der Technik. '+
+   'Wenn eine Rechnung dabei ist, rechne sie mit allen Zwischenschritten vor. Stell mir am Ende eine kurze Kontrollfrage, ob ich es verstanden habe.';
+  window.open('https://claude.ai/new?q='+encodeURIComponent(frage),'_blank');
+}
+function bereichMarkieren(r,text){  // alle Textstuecke im Bereich gelb einfaerben (auch ueber fett/kursiv hinweg)
+  const knoten=[],w=document.createTreeWalker(r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){if(r.intersectsNode(n)&&n.data.trim())knoten.push(n)}
+  knoten.forEach(n=>{let s=0,e=n.data.length;if(n===r.startContainer)s=r.startOffset;if(n===r.endContainer)e=r.endOffset;if(s>=e)return;
+    const mitte=n.splitText(s);mitte.splitText(e-s);const m=document.createElement('mark');m.className='nv';m.dataset.t=text;
+    m.title='Nicht verstanden – klicken zum Erklären';m.onclick=()=>claudeFragen(text);mitte.replaceWith(m);m.appendChild(mitte)});
+}
+function einfaerben(text){  // gespeicherte Stelle wiederfinden
+  const sel=window.getSelection();sel.removeAllRanges();
+  const r0=document.createRange();r0.setStart(main,0);r0.collapse(true);sel.addRange(r0);
+  if(window.find&&window.find(text,false,false,false,false,false,false)){const r=sel.getRangeAt(0).cloneRange();sel.removeAllRanges();
+    if(main.contains(r.commonAncestorContainer)){bereichMarkieren(r,text);return true}}
+  sel.removeAllRanges();return false}
+function liste(){
+  let s=document.getElementById('meinefragen');const l=laden();
+  if(!l.length){if(s)s.remove();return}
+  if(!s){s=document.createElement('section');s.id='meinefragen';s.className='karte fragen';main.appendChild(s)}
+  s.innerHTML='<h2><span class="sym">🟨</span>Meine markierten Stellen</h2><ul>'+l.map((t,i)=>'<li>„'+t.replace(/</g,'&lt;')+'“'+
+   '<button class="erk" data-i="'+i+'">Nochmal erklären</button><button class="weg" data-i="'+i+'">Verstanden ✓</button></li>').join('')+'</ul>';
+  s.querySelectorAll('.erk').forEach(b=>b.onclick=()=>claudeFragen(laden()[b.dataset.i]));
+  s.querySelectorAll('.weg').forEach(b=>b.onclick=()=>{const l=laden(),t=l.splice(b.dataset.i,1)[0];speichern(l);
+    document.querySelectorAll('mark.nv').forEach(m=>{if(m.dataset.t===t)m.replaceWith(...m.childNodes)});main.normalize();liste()});
+}
+document.addEventListener('mouseup',e=>{
+  if(e.target===knopf)return;
+  setTimeout(()=>{const sel=window.getSelection();
+    if(sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0),B=/[\wÄÖÜäöüß]/;  // auf ganze Woerter erweitern
+      if(r.startContainer.nodeType===3){let i=r.startOffset;while(i>0&&B.test(r.startContainer.data[i-1]))i--;r.setStart(r.startContainer,i)}
+      if(r.endContainer.nodeType===3){let i=r.endOffset;const d=r.endContainer.data;while(i<d.length&&B.test(d[i]))i++;r.setEnd(r.endContainer,i)}}
+    const text=sel.toString().trim();
+    if(text.length<3||!main.contains(sel.anchorNode)){knopf.style.display='none';return}
+    const r=sel.getRangeAt(0).getBoundingClientRect();
+    knopf.style.left=(window.scrollX+r.left)+'px';knopf.style.top=(window.scrollY+r.bottom+8)+'px';knopf.style.display='block';
+    knopf.dataset.text=text.slice(0,400);letzterBereich=sel.getRangeAt(0).cloneRange()},10)});
+let letzterBereich=null;
+knopf.onmousedown=e=>e.preventDefault();
+knopf.onclick=()=>{const text=knopf.dataset.text;knopf.style.display='none';
+  const l=laden();if(!l.includes(text)){l.push(text);speichern(l)}
+  if(letzterBereich)bereichMarkieren(letzterBereich,text);window.getSelection().removeAllRanges();liste();claudeFragen(text)};
+laden().forEach(einfaerben);liste();
+</script></body></html>
