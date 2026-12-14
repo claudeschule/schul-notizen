@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>CD-Sammlung rippen: Bitrate und Speicherbedarf – Audiotechnik</title>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><style>
+:root{--f:#7c3aed;--bg:#f6f7fb;--k:#fff;--t:#1f2330;--g:#6b7280;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;font-size:17px}
+header{background:linear-gradient(135deg,var(--f),#111827);color:#fff;padding:34px 24px 30px}
+header .in{max-width:1180px;margin:auto}
+header .chip{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.5px}
+header h1{margin:10px 0 6px;font-size:32px;line-height:1.2}
+header .meta{opacity:.85;margin:0}
+header a{color:#fff;opacity:.8;font-size:14px;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:28px 24px 80px}
+nav{position:sticky;top:20px;align-self:start;background:var(--k);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+nav b{font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:var(--t);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--bg);color:var(--f)}
+main{min-width:0}
+.karte{background:var(--k);border-radius:var(--r);padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:5px solid #e5e7eb}
+.karte h2{margin:0 0 12px;font-size:23px;display:flex;align-items:center;gap:10px}
+.sym{font-size:22px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--f)}
+.wichtig{border-top-color:#f59e0b;background:#fffbeb}
+.ablauf{border-top-color:var(--f)}.notizen{border-top-color:#3b82f6}.rechnen{border-top-color:#8b5cf6}
+.beispiele{border-top-color:#10b981}.aufgaben{border-top-color:#ef4444}.offen{border-top-color:#9ca3af}.karten{border-top-color:#ec4899}
+strong{color:#111}.wichtig li{margin:6px 0}
+.info{background:#eef4ff;border-left:5px solid #3b82f6;padding:12px 16px;border-radius:10px;margin:14px 0}
+.rechnen ol{counter-reset:s;list-style:none;padding-left:0}
+.rechnen ol>li{counter-increment:s;position:relative;padding:8px 12px 8px 48px;margin:6px 0;background:#f5f3ff;border-radius:10px}
+.rechnen ol>li::before{content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ablauf ul,.ablauf ol{list-style:none;padding-left:0;border-left:3px solid var(--f);margin-left:8px}
+.ablauf li{position:relative;padding:4px 0 10px 22px}
+.ablauf li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--f)}
+.zeit{display:inline-block;font-weight:700;color:var(--f);margin-right:10px;font-variant-numeric:tabular-nums}
+.karten ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lk{background:#fdf2f8;border-radius:12px;padding:14px;cursor:pointer;min-height:96px;border:2px solid #fbcfe8;transition:.2s}
+.lk:hover{transform:translateY(-2px)}.lk .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #f9a8d4;color:#9d174d}
+.lk.offen .a{display:block}.lk .f{font-weight:600}.lk::after{content:"antippen zum Umdrehen";display:block;font-size:11px;color:#be185d;margin-top:6px;opacity:.6}
+.lk.offen::after{content:""}
+figure{margin:16px 0;background:#f9fafb;border-radius:12px;padding:10px;border:1px solid #eef0f3}
+figure img{width:100%;border-radius:8px;cursor:zoom-in;display:block}
+figcaption{font-size:14px;color:var(--g);padding:8px 4px 2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}th{background:#f3f4f6}
+code{background:#f3f4f6;padding:1px 6px;border-radius:6px;font-size:.92em}
+.pfeil{color:var(--f);font-weight:700}hr{border:0;border-top:1px solid #e5e7eb;margin:20px 0}
+.quelle{color:var(--g);font-size:13px;text-align:center}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:95vw;max-height:92vh;border-radius:8px}
+mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cursor:pointer;padding:0 1px}
+#nvknopf{position:absolute;display:none;z-index:8;background:#111827;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#nvknopf:hover{background:#f59e0b;color:#111}
+.fragen{border-top-color:#f59e0b}.fragen li{margin:8px 0}.fragen button{margin-left:8px;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font:13px "Segoe UI",sans-serif}
+.fragen .erk{background:#111827;color:#fff}.fragen .weg{background:#e5e7eb}
+.tipp{font-size:14px;color:var(--g);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:18px;border:1px dashed #d1d5db}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav,#zoom{display:none}.wrap{display:block}.karte{box-shadow:none;break-inside:avoid}.lk .a{display:block}}
+</style></head>
+<body data-fach="Audiotechnik" data-thema="CD-Sammlung rippen: Bitrate und Speicherbedarf">
+<header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
+<span class="chip">AU · Audiotechnik</span>
+<h1>CD-Sammlung rippen: Bitrate und Speicherbedarf</h1><p class="meta">14.12.2026 · 45 Min. · Kapitel 7 „Stereo Audio Formate“ <span class='pfeil'>→</span> Bitraten (MMTS / Isyflow)</p></div></header>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a></nav><main>
+<div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
+<section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
+<ul>
+<li><strong>Bitrate (Datenrate)</strong> einer unkomprimierten Audiodatei: $R = f \cdot n \cdot k$ (Abtastfrequenz × Bittiefe × Kanäle).
+</li>
+<li><strong>CD-Norm (Red Book):</strong> 44 100 Hz, 16 Bit, Stereo <span class='pfeil'>→</span> <strong>1 411,2 kbit/s</strong> = <strong>176 400 Byte/s</strong>.
+</li>
+<li><strong>Dateigröße</strong> = Bitrate × Dauer. Vorher von <strong>Bit in Byte</strong> umrechnen (<strong>÷ 8</strong>).
+</li>
+<li>Bei Speicher mit <strong>binären Präfixen</strong> rechnen: 1 KiB = <strong>1024</strong> Byte, 1 MiB = 1024² Byte, 1 GiB = 1024³ Byte (nicht 1000).
+</li>
+<li><strong>MP3</strong> komprimiert stark: mit 128 kbit/s etwa <strong>11 : 1</strong> kleiner als die CD.
+</li>
+<li><strong>Reserve</strong> von 10 % <span class='pfeil'>→</span> Ergebnis × <strong>1,1</strong>.
+</li></ul>
+</section>
+<section id="a1" class="karte ablauf"><h2><span class="sym">🎬</span>Ablauf der Stunde</h2>
+<ul>
+<li class="zl"><span class="zeit">10:55</span>Start auf MMTS, Kapitel <em>7. Stereo Audio Formate <span class='pfeil'>→</span> Bitraten</em>, Aufgabe „CD-Sammlung Rippen“ (Seite 31/34) mit ersten Zwischenschritten
+</li>
+<li class="zl"><span class="zeit">10:58</span>Lehrer erklärt Abtastfrequenz und CD-Norm (Ton schwer verständlich)
+</li>
+<li class="zl"><span class="zeit">11:04</span>Lehrer erklärt Megabit und dass „Kilo“ bei Speicher <strong>1024</strong> statt 1000 bedeutet
+</li>
+<li class="zl"><span class="zeit">11:05</span>Du liest „Bitrate MP3“ und den Abschnitt „Datengrössen“ (binäre Präfixe)
+</li>
+<li class="zl"><span class="zeit">11:15</span>Du schreibst den Lösungsweg für Teil A ausführlich auf
+</li>
+<li class="zl"><span class="zeit">11:16</span>Teil B (reicht die Festplatte?) und Teil C (MP3) ergänzt
+</li>
+<li class="zl"><span class="zeit">11:17</span>Lösung sauber mit A) / B) / C) gegliedert
+</li>
+<li class="zl"><span class="zeit">11:40</span>Ende der Lektion
+</li></ul>
+</section>
+<section id="a2" class="karte notizen"><h2><span class="sym">📒</span>Notizen</h2>
+<h3>Bitrate (Datenrate)</h3>
+<div class="info"><strong>Definition:</strong> Die <strong>Bitrate</strong> gibt an, wie viele Bit pro Sekunde für ein Audiosignal gespeichert oder übertragen werden.</div>
+<p class="">$$R = f \cdot n \cdot k \quad \text{(Bitrate in bit/s)}$$ $$f = \frac{R}{n \cdot k} \quad \text{(Abtastfrequenz in Hz = 1/s)}$$ $$n = \frac{R}{f \cdot k} \quad \text{(Bittiefe in Bit)}$$ $$k = \frac{R}{f \cdot n} \quad \text{(Anzahl Kanäle, ohne Einheit)}$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$R$</td><td>Bitrate (Datenrate)</td><td>bit/s</td></tr>
+<tr><td>$f$</td><td>Abtastfrequenz (Samplingrate)</td><td>Hz = 1/s</td></tr>
+<tr><td>$n$</td><td>Bittiefe (Auflösung pro Sample)</td><td>Bit</td></tr>
+<tr><td>$k$</td><td>Anzahl Kanäle (Mono 1, Stereo 2)</td><td>–</td></tr>
+</table>
+<ul>
+<li><strong>CD-Norm (Red Book Standard):</strong> 44 100 Hz, 16 Bit, Stereo.
+</li>
+<li>Umrechnung Bit <span class='pfeil'>→</span> Byte: $R_{Byte} = \frac{R}{8}$ bzw. $R = 8 \cdot R_{Byte}$ (1 Byte = 8 Bit).
+</li></ul>
+<h3>Datengröße (File-Size)</h3>
+<p class="">Die Bitrate wird mit der Dauer multipliziert. Angabe in <strong>Byte</strong>, mit <strong>binären Präfixen</strong>.</p>
+<p class="">$$F_s = R \cdot t \quad \text{(Dateigröße in Byte, R in Byte/s)}$$ $$R = \frac{F_s}{t} \quad \text{(Datenrate in Byte/s)}$$ $$t = \frac{F_s}{R} \quad \text{(Dauer in s)}$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$F_s$</td><td>Dateigröße (Speicherbedarf)</td><td>Byte</td></tr>
+<tr><td>$R$</td><td>Datenrate</td><td>Byte/s</td></tr>
+<tr><td>$t$</td><td>Dauer</td><td>s</td></tr>
+</table>
+<p class="meta"><strong>Binäre Präfixe (für Speicher):</strong></p>
+<table><tr><th>Präfix</th><th>Wert</th></tr>
+<tr><td>1 KiB (Kibibyte)</td><td>1024 Byte</td></tr>
+<tr><td>1 MiB (Mebibyte)</td><td>1024² Byte = 1 048 576 Byte</td></tr>
+<tr><td>1 GiB (Gibibyte)</td><td>1024³ Byte = 1 073 741 824 Byte</td></tr>
+</table>
+<h3>Gesamtbedarf mit Reserve</h3>
+<p class="">$$C = F_s \cdot (1 + r) \quad \text{(Gesamtbedarf in Byte)}$$ $$F_s = \frac{C}{1 + r} \quad \text{(Speicherbedarf ohne Reserve in Byte)}$$ $$r = \frac{C}{F_s} - 1 \quad \text{(Reserve als Anteil, z. B. 0,1 = 10 \%)}$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$C$</td><td>Gesamter Speicherplatz inkl. Reserve</td><td>Byte</td></tr>
+<tr><td>$F_s$</td><td>Speicherbedarf ohne Reserve</td><td>Byte</td></tr>
+<tr><td>$r$</td><td>Reserve (10 % <span class='pfeil'>→</span> 0,1)</td><td>–</td></tr>
+</table>
+<h3>MP3 und Kompression</h3>
+<ul>
+<li>Der Kompressionsgrad bei MP3 hängt von den Einstellungen ab. Mit $K = 1/10$ wird noch akzeptable Qualität erreicht.
+</li></ul>
+<p class="">$$R_{MP3} = R \cdot K \quad \text{(MP3-Bitrate in bit/s)}$$ $$K = \frac{R_{MP3}}{R} \quad \text{(Kompressionsfaktor, ohne Einheit)}$$ $$R = \frac{R_{MP3}}{K} \quad \text{(unkomprimierte Bitrate in bit/s)}$$</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$R_{MP3}$</td><td>Bitrate der MP3-Datei</td><td>bit/s</td></tr>
+<tr><td>$R$</td><td>Bitrate unkomprimiert</td><td>bit/s</td></tr>
+<tr><td>$K$</td><td>Kompressionsfaktor (z. B. 0,136 = 1/7,35)</td><td>–</td></tr>
+</table>
+<figure><img src="../img/2026-12-14_10-55_11-05-28_0310_0360_0660_0640.jpg" alt="Bitrate MP3 und Abschnitt Datengrössen auf MMTS" loading="lazy" onclick="gross(this)"><figcaption>Bitrate MP3 und Abschnitt Datengrössen auf MMTS</figcaption></figure>
+</section>
+<section id="a3" class="karte rechnen"><h2><span class="sym">🧮</span>Rechenwege</h2>
+<h3>Beispiel 1: Bitrate einer Audio-CD</h3>
+<ol>
+<li><strong>Gegeben:</strong> $f = 44\,100\,\text{Hz}$, $n = 16\,\text{Bit}$, $k = 2$ (Stereo)
+</li>
+<li><strong>Gesucht:</strong> Bitrate $R$
+</li>
+<li><strong>Formel:</strong> $R = f \cdot n \cdot k$ (Grundformel der Bitrate)
+</li>
+<li><strong>Einsetzen:</strong> $R = 44\,100\,\tfrac{1}{\text{s}} \cdot 16\,\text{Bit} \cdot 2 = 1\,411\,200\,\text{bit/s}$; in Byte: $1\,411\,200 : 8 = 176\,400\,\text{Byte/s}$
+</li>
+<li><strong>Ergebnis:</strong> $R \approx 1411\,\text{kbit/s} = 176\,400\,\text{Byte/s}$
+</li>
+<li><strong>Warum?</strong> Pro Sekunde werden 44 100 Samples mit je 16 Bit für 2 Kanäle gespeichert. 8 Bit sind 1 Byte.
+</li></ol>
+<h3>Beispiel 2: Speicherbedarf einer CD (70 min)</h3>
+<ol>
+<li><strong>Gegeben:</strong> $R = 176\,400\,\text{Byte/s}$, $t = 70\,\text{min} = 4200\,\text{s}$
+</li>
+<li><strong>Gesucht:</strong> Dateigröße $F_s$ einer CD
+</li>
+<li><strong>Formel:</strong> $F_s = R \cdot t$ (Grundformel Datengröße)
+</li>
+<li><strong>Einsetzen:</strong> $F_s = 176\,400\,\text{Byte/s} \cdot 4200\,\text{s} = 740\,880\,000\,\text{Byte}$
+</li>
+<li><strong>Ergebnis:</strong> $F_s = 740\,880\,000\,\text{Byte} : 1024^2 \approx 706{,}6\,\text{MiB}$ (dezimal ≈ 740,9 MB)
+</li>
+<li><strong>Warum?</strong> Minuten zuerst in Sekunden umrechnen, weil die Datenrate pro Sekunde angegeben ist.
+</li></ol>
+<h3>Beispiel 3: Ganze Sammlung mit 10 % Reserve</h3>
+<ol>
+<li><strong>Gegeben:</strong> 200 CDs zu je $740\,880\,000\,\text{Byte}$, Reserve $r = 0{,}1$
+</li>
+<li><strong>Gesucht:</strong> Gesamtbedarf $C$
+</li>
+<li><strong>Formel:</strong> $C = F_s \cdot (1 + r)$, mit $F_s$ = Bedarf aller CDs
+</li>
+<li><strong>Einsetzen:</strong> $F_s = 740\,880\,000 \cdot 200 = 148\,176\,000\,000\,\text{Byte} \approx 138{,}0\,\text{GiB}$; $C = 138{,}0\,\text{GiB} \cdot 1{,}1$
+</li>
+<li><strong>Ergebnis:</strong> $C \approx 151{,}8\,\text{GiB}$ (dezimal ≈ 163 GB)
+</li>
+<li><strong>Warum?</strong> Die Reserve kommt auf den reinen Speicherbedarf drauf, deshalb mal 1,1.
+</li></ol>
+<h3>Beispiel 4: Dieselbe Sammlung als MP3 (128 kbit/s)</h3>
+<ol>
+<li><strong>Gegeben:</strong> $R_{MP3} = 128\,000\,\text{bit/s}$, $t = 4200\,\text{s}$ pro CD, 200 CDs, $r = 0{,}1$
+</li>
+<li><strong>Gesucht:</strong> Gesamtbedarf $C$ als MP3
+</li>
+<li><strong>Formel:</strong> $F_s = R \cdot t$ und $C = F_s \cdot (1 + r)$
+</li>
+<li><strong>Einsetzen:</strong> $128\,000 : 8 = 16\,000\,\text{Byte/s}$; $16\,000 \cdot 4200 = 67\,200\,000\,\text{Byte}$ pro CD; $\cdot 200 = 13\,440\,000\,000\,\text{Byte} \approx 12{,}5\,\text{GiB}$; $\cdot 1{,}1$
+</li>
+<li><strong>Ergebnis:</strong> $C \approx 13{,}8\,\text{GiB}$ (dezimal ≈ 14,8 GB), passt auf die 100-GB-Festplatte.
+</li>
+<li><strong>Warum?</strong> MP3 speichert nur einen Teil der Daten: $1411 : 128 \approx 11$, also etwa 11-mal kleiner.
+</li></ol>
+</section>
+<section id="a4" class="karte beispiele"><h2><span class="sym">💡</span>Beispiele</h2>
+<ul>
+<li><strong>Bitrate MP3</strong> (früher eingereicht, 07.12.2026): 44,1 kHz, 16 Bit, Stereo, $K = 0{,}136$ <span class='pfeil'>→</span> $44{,}1 \cdot 16 \cdot 2 \cdot 0{,}136 = 191{,}92\,\text{kbit/s}$ ✅
+</li>
+<li><strong>CD-Sammlung Rippen:</strong> 200 CDs × 70 min, 10 % Reserve, Festplatte 100 GB <span class='pfeil'>→</span> unkomprimiert ≈ 151,8 GiB (reicht nicht), als MP3 128 kbit/s ≈ 13,8 GiB (reicht).
+</li></ul>
+</section>
+<section id="a5" class="karte "><h2><span class="sym">•</span>Meine Aufgaben</h2>
+<h3>MMTS Kapitel 7 Bitraten, Seite 31/34, Aufgabe „CD-Sammlung Rippen“ A) bis C)</h3>
+<figure><img src="../img/2026-12-14_10-55_11-09-39_0310_0390_0660_0380.jpg" alt="Aufgabenstellung CD-Sammlung Rippen" loading="lazy" onclick="gross(this)"><figcaption>Aufgabenstellung CD-Sammlung Rippen</figcaption></figure>
+<ul>
+<li><strong>Status:</strong> ✅ fertig (A, B und C beantwortet). Ob du auf „Einreichen“ geklickt hast, ist auf den Bildern nicht zu sehen.
+</li>
+<li><strong>Meine Lösung:</strong>
+<ul>
+<li>A) $R = 44\,100 \cdot 16 \cdot 2 = 1\,411\,200\,\text{bit/s} = 176\,400\,\text{Byte/s}$; pro CD $176\,400 \cdot 4200 = 740\,880\,000\,\text{Byte} \approx 740{,}9\,\text{MB}$; Sammlung $F_s \approx 148{,}2\,\text{GB}$; mit Reserve $C \approx 163\,\text{GB}$
+</li>
+<li>B) 163 GB &gt; 100 GB <span class='pfeil'>→</span> reicht nicht, es fehlen etwa 63 GB
+</li>
+<li>C) mit 128 kbit/s: 67,2 MB pro CD, 13,44 GB gesamt, mit Reserve ≈ 14,8 GB <span class='pfeil'>→</span> reicht; Kompression ≈ 11 : 1
+</li></ul>
+</li></ul>
+<figure><img src="../img/2026-12-14_10-55_11-17-40_0310_0380_0660_0620.jpg" alt="Deine Lösung A) bis C)" loading="lazy" onclick="gross(this)"><figcaption>Deine Lösung A) bis C)</figcaption></figure> <figure><img src="../img/2026-12-14_10-55_11-16-55_0310_0280_0660_0720.jpg" alt="Deine Lösung B) und C) mit MP3-Rechnung" loading="lazy" onclick="gross(this)"><figcaption>Deine Lösung B) und C) mit MP3-Rechnung</figcaption></figure>
+<p class=""><strong>Rechenweg und Antworten richtig</strong> ✅ – alle Zwischenschritte stimmen, B) und C) sind richtig beantwortet. Nur die Einheiten sind dezimal statt binär:</p>
+<div class="info"><strong>Korrektur:</strong> Mit binären Präfixen (so verlangt MMTS es im Abschnitt „Datengrössen“): pro CD $740\,880\,000 : 1024^2 \approx 706{,}6\,\text{MiB}$; Sammlung $148\,176\,000\,000 : 1024^3 \approx 138{,}0\,\text{GiB}$; mit Reserve $C = 138{,}0 \cdot 1{,}1 \approx 151{,}8\,\text{GiB}$. MP3: $13\,440\,000\,000 : 1024^3 \approx 12{,}5\,\text{GiB}$, mit Reserve $\approx 13{,}8\,\text{GiB}$. Die Antworten zu B) (reicht nicht) und C) (reicht) bleiben gleich.</div>
+<p class=""><strong>Warum war es falsch?</strong> Du hast durch 1000 geteilt (MB, GB). Bei Speichergrößen soll laut Lernplattform und Lehrer aber mit <strong>1024</strong> gerechnet werden (MiB, GiB). Die Zahlen werden dadurch kleiner, das Ergebnis der Ja/Nein-Fragen ändert sich hier aber nicht.</p>
+</section>
+<section id="a6" class="karte aufgaben"><h2><span class="sym">📌</span>Aufgaben &amp; Termine</h2>
+<ul>
+<li>MMTS „CD-Sammlung Rippen“ (Seite 31/34): prüfen, ob die Lösung eingereicht ist. Vorher eventuell die Werte auf binäre Präfixe (MiB/GiB) umstellen (laut MMTS „kann später ersetzt werden“).
+</li></ul>
+</section>
+<section id="a7" class="karte offen"><h2><span class="sym">❓</span>Offene Fragen</h2>
+<ul>
+<li>Die Tonaufnahme war fast überall unverständlich (Mikrofon weit weg). Sicher erkennbar war nur, dass der Lehrer über Megabit und <strong>1000 vs. 1024</strong> bei Speichergrößen gesprochen hat. Weitere Erklärungen können fehlen.
+</li>
+<li>Für C) hast du selbst 128 kbit/s angenommen. Auf MMTS steht bei „Bitrate MP3“ auch $K = 1/10$ (≈ 141 kbit/s) bzw. $K = 0{,}136$ (≈ 192 kbit/s). Beim Lehrer nachfragen, welcher Wert erwartet wird. Das Ergebnis „reicht“ gilt mit allen drei Werten.
+</li></ul>
+</section>
+<section id="a8" class="karte karten"><h2><span class="sym">🃏</span>Lernkarten</h2>
+<ul>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie berechnet man die Bitrate einer unkomprimierten Audiodatei?</strong></div><div class="a">$R = f \cdot n \cdot k$ (Abtastfrequenz × Bittiefe × Kanäle).</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Welche Werte hat die CD-Norm (Red Book)?</strong></div><div class="a">44 100 Hz, 16 Bit, Stereo <span class='pfeil'>→</span> 1 411,2 kbit/s.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie kommt man von bit/s auf Byte/s?</strong></div><div class="a">Durch 8 teilen (1 Byte = 8 Bit).</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie stellt man $F_s = R \cdot t$ nach $t$ um?</strong></div><div class="a">$t = \frac{F_s}{R}$</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie stellt man $R = f \cdot n \cdot k$ nach $n$ um?</strong></div><div class="a">$n = \frac{R}{f \cdot k}$</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie viele Byte hat 1 GiB?</strong></div><div class="a">$1024^3 = 1\,073\,741\,824$ Byte.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie rechnet man 10 % Reserve dazu?</strong></div><div class="a">Ergebnis × 1,1.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie viel kleiner ist MP3 mit 128 kbit/s als eine CD?</strong></div><div class="a">Etwa 11-mal ($1411 : 128 \approx 11$).</div>
+</li></ul>
+</section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
+<div id="zoom" onclick="this.style.display='none'"><img></div><script>
+function gross(i){const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.style.display='flex'}
+// ---- "Nicht verstanden": markieren -> gelb merken -> Claude erklaert
+const SCHLUESSEL='nv:'+location.pathname, main=document.querySelector('main'), knopf=document.getElementById('nvknopf');
+const INFO=document.body.dataset;
+function laden(){try{return JSON.parse(localStorage.getItem(SCHLUESSEL)||'[]')}catch(e){return[]}}
+function speichern(l){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(l))}catch(e){}}
+function umfeld(text){const t=[...main.querySelectorAll('section')].map(x=>x.innerText).join('\n'),i=t.indexOf(text);
+  if(i<0)return'';return t.slice(Math.max(0,i-350),Math.min(t.length,i+text.length+350)).replace(/\s+/g,' ')}
+function claudeFragen(text){
+  const frage='Ich bin Berufsschüler. Fach: '+INFO.fach+', Thema: '+INFO.thema+'.\n'+
+   'In meinen Notizen verstehe ich diese Stelle nicht:\n„'+text+'“\n\n'+
+   'Zusammenhang aus meinen Notizen:\n„…'+umfeld(text).slice(0,900)+'…“\n\n'+
+   'Erklär mir das bitte genauer und einfach, Schritt für Schritt, mit einem Beispiel aus dem Alltag oder der Technik. '+
+   'Wenn eine Rechnung dabei ist, rechne sie mit allen Zwischenschritten vor. Stell mir am Ende eine kurze Kontrollfrage, ob ich es verstanden habe.';
+  window.open('https://claude.ai/new?q='+encodeURIComponent(frage),'_blank');
+}
+function bereichMarkieren(r,text){  // alle Textstuecke im Bereich gelb einfaerben (auch ueber fett/kursiv hinweg)
+  const knoten=[],w=document.createTreeWalker(r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){if(r.intersectsNode(n)&&n.data.trim())knoten.push(n)}
+  knoten.forEach(n=>{let s=0,e=n.data.length;if(n===r.startContainer)s=r.startOffset;if(n===r.endContainer)e=r.endOffset;if(s>=e)return;
+    const mitte=n.splitText(s);mitte.splitText(e-s);const m=document.createElement('mark');m.className='nv';m.dataset.t=text;
+    m.title='Nicht verstanden – klicken zum Erklären';m.onclick=()=>claudeFragen(text);mitte.replaceWith(m);m.appendChild(mitte)});
+}
+function einfaerben(text){  // gespeicherte Stelle wiederfinden
+  const sel=window.getSelection();sel.removeAllRanges();
+  const r0=document.createRange();r0.setStart(main,0);r0.collapse(true);sel.addRange(r0);
+  if(window.find&&window.find(text,false,false,false,false,false,false)){const r=sel.getRangeAt(0).cloneRange();sel.removeAllRanges();
+    if(main.contains(r.commonAncestorContainer)){bereichMarkieren(r,text);return true}}
+  sel.removeAllRanges();return false}
+function liste(){
+  let s=document.getElementById('meinefragen');const l=laden();
+  if(!l.length){if(s)s.remove();return}
+  if(!s){s=document.createElement('section');s.id='meinefragen';s.className='karte fragen';main.appendChild(s)}
+  s.innerHTML='<h2><span class="sym">🟨</span>Meine markierten Stellen</h2><ul>'+l.map((t,i)=>'<li>„'+t.replace(/</g,'&lt;')+'“'+
+   '<button class="erk" data-i="'+i+'">Nochmal erklären</button><button class="weg" data-i="'+i+'">Verstanden ✓</button></li>').join('')+'</ul>';
+  s.querySelectorAll('.erk').forEach(b=>b.onclick=()=>claudeFragen(laden()[b.dataset.i]));
+  s.querySelectorAll('.weg').forEach(b=>b.onclick=()=>{const l=laden(),t=l.splice(b.dataset.i,1)[0];speichern(l);
+    document.querySelectorAll('mark.nv').forEach(m=>{if(m.dataset.t===t)m.replaceWith(...m.childNodes)});main.normalize();liste()});
+}
+document.addEventListener('mouseup',e=>{
+  if(e.target===knopf)return;
+  setTimeout(()=>{const sel=window.getSelection();
+    if(sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0),B=/[\wÄÖÜäöüß]/;  // auf ganze Woerter erweitern
+      if(r.startContainer.nodeType===3){let i=r.startOffset;while(i>0&&B.test(r.startContainer.data[i-1]))i--;r.setStart(r.startContainer,i)}
+      if(r.endContainer.nodeType===3){let i=r.endOffset;const d=r.endContainer.data;while(i<d.length&&B.test(d[i]))i++;r.setEnd(r.endContainer,i)}}
+    const text=sel.toString().trim();
+    if(text.length<3||!main.contains(sel.anchorNode)){knopf.style.display='none';return}
+    const r=sel.getRangeAt(0).getBoundingClientRect();
+    knopf.style.left=(window.scrollX+r.left)+'px';knopf.style.top=(window.scrollY+r.bottom+8)+'px';knopf.style.display='block';
+    knopf.dataset.text=text.slice(0,400);letzterBereich=sel.getRangeAt(0).cloneRange()},10)});
+let letzterBereich=null;
+knopf.onmousedown=e=>e.preventDefault();
+knopf.onclick=()=>{const text=knopf.dataset.text;knopf.style.display='none';
+  const l=laden();if(!l.includes(text)){l.push(text);speichern(l)}
+  if(letzterBereich)bereichMarkieren(letzterBereich,text);window.getSelection().removeAllRanges();liste();claudeFragen(text)};
+laden().forEach(einfaerben);liste();
+</script></body></html>
