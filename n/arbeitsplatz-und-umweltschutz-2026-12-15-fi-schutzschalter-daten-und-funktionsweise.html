@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>FI-Schutzschalter: Daten und Funktionsweise – Arbeitsplatz und Umweltschutz</title>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><style>
+:root{--f:#16a34a;--bg:#f6f7fb;--k:#fff;--t:#1f2330;--g:#6b7280;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.65;font-size:17px}
+header{background:linear-gradient(135deg,var(--f),#111827);color:#fff;padding:34px 24px 30px}
+header .in{max-width:1180px;margin:auto}
+header .chip{display:inline-block;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.5px}
+header h1{margin:10px 0 6px;font-size:32px;line-height:1.2}
+header .meta{opacity:.85;margin:0}
+header a{color:#fff;opacity:.8;font-size:14px;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:28px;padding:28px 24px 80px}
+nav{position:sticky;top:20px;align-self:start;background:var(--k);border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+nav b{font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:var(--t);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--bg);color:var(--f)}
+main{min-width:0}
+.karte{background:var(--k);border-radius:var(--r);padding:22px 26px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:5px solid #e5e7eb}
+.karte h2{margin:0 0 12px;font-size:23px;display:flex;align-items:center;gap:10px}
+.sym{font-size:22px}
+h3{margin:22px 0 8px;font-size:19px;color:var(--f)}
+.wichtig{border-top-color:#f59e0b;background:#fffbeb}
+.ablauf{border-top-color:var(--f)}.notizen{border-top-color:#3b82f6}.rechnen{border-top-color:#8b5cf6}
+.beispiele{border-top-color:#10b981}.aufgaben{border-top-color:#ef4444}.offen{border-top-color:#9ca3af}.karten{border-top-color:#ec4899}
+strong{color:#111}.wichtig li{margin:6px 0}
+.info{background:#eef4ff;border-left:5px solid #3b82f6;padding:12px 16px;border-radius:10px;margin:14px 0}
+.rechnen ol{counter-reset:s;list-style:none;padding-left:0}
+.rechnen ol>li{counter-increment:s;position:relative;padding:8px 12px 8px 48px;margin:6px 0;background:#f5f3ff;border-radius:10px}
+.rechnen ol>li::before{content:counter(s);position:absolute;left:12px;top:8px;width:26px;height:26px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ablauf ul,.ablauf ol{list-style:none;padding-left:0;border-left:3px solid var(--f);margin-left:8px}
+.ablauf li{position:relative;padding:4px 0 10px 22px}
+.ablauf li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--f)}
+.zeit{display:inline-block;font-weight:700;color:var(--f);margin-right:10px;font-variant-numeric:tabular-nums}
+.karten ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lk{background:#fdf2f8;border-radius:12px;padding:14px;cursor:pointer;min-height:96px;border:2px solid #fbcfe8;transition:.2s}
+.lk:hover{transform:translateY(-2px)}.lk .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed #f9a8d4;color:#9d174d}
+.lk.offen .a{display:block}.lk .f{font-weight:600}.lk::after{content:"antippen zum Umdrehen";display:block;font-size:11px;color:#be185d;margin-top:6px;opacity:.6}
+.lk.offen::after{content:""}
+.aufschreiben{border-top-color:#0f766e;background:#f0fdfa;border:2px dashed #5eead4;border-top:5px solid #0f766e}
+.aufschreiben h3{color:#0f766e;font-size:16px;text-transform:uppercase;letter-spacing:.5px;margin-top:14px}
+.aufschreiben ul{padding-left:20px}.aufschreiben li{margin:7px 0}
+figure{margin:16px 0;background:#f9fafb;border-radius:12px;padding:10px;border:1px solid #eef0f3}
+figure img{width:100%;border-radius:8px;cursor:zoom-in;display:block}
+figcaption{font-size:14px;color:var(--g);padding:8px 4px 2px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}th{background:#f3f4f6}
+code{background:#f3f4f6;padding:1px 6px;border-radius:6px;font-size:.92em}
+.pfeil{color:var(--f);font-weight:700}hr{border:0;border-top:1px solid #e5e7eb;margin:20px 0}
+.quelle{color:var(--g);font-size:13px;text-align:center}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:95vw;max-height:92vh;border-radius:8px}
+mark.nv{background:#fde68a;border-bottom:2px solid #f59e0b;border-radius:3px;cursor:pointer;padding:0 1px}
+#nvknopf{position:absolute;display:none;z-index:8;background:#111827;color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#nvknopf:hover{background:#f59e0b;color:#111}
+.fragen{border-top-color:#f59e0b}.fragen li{margin:8px 0}.fragen button{margin-left:8px;border:0;border-radius:8px;padding:4px 10px;cursor:pointer;font:13px "Segoe UI",sans-serif}
+.fragen .erk{background:#111827;color:#fff}.fragen .weg{background:#e5e7eb}
+.tipp{font-size:14px;color:var(--g);background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:18px;border:1px dashed #d1d5db}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}}
+@media print{nav,#zoom{display:none}.wrap{display:block}.karte{box-shadow:none;break-inside:avoid}.lk .a{display:block}}
+</style></head>
+<body data-fach="Arbeitsplatz und Umweltschutz" data-thema="FI-Schutzschalter: Daten und Funktionsweise">
+<header><div class="in"><a href="../index.html">← Alle Notizen</a><br>
+<span class="chip">AS · Arbeitsplatz und Umweltschutz</span>
+<h1>FI-Schutzschalter: Daten und Funktionsweise</h1><p class="meta">15.12.2026 · 44 Min. · Kapitel 40 „Elektrosicherheit“, 44 Fehlerstromschalter und 45 Wie werden wir mit Energie versorgt (MMTS / Isyflow)</p></div></header>
+<div class="wrap"><nav><b>Inhalt</b><a href="#a0">⭐ Das Wichtigste</a><a href="#a1">🎬 Ablauf der Stunde</a><a href="#a2">📒 Notizen</a><a href="#a3">🧮 Rechenwege</a><a href="#a4">💡 Beispiele</a><a href="#a5">• Meine Aufgaben</a><a href="#a6">📌 Aufgaben &amp; Termine</a><a href="#a7">❓ Offene Fragen</a><a href="#a8">🃏 Lernkarten</a></nav><main>
+<div class="tipp">💡 <b>Etwas nicht verstanden?</b> Markier die Stelle mit der Maus und klick auf <b>„❓ Nicht verstanden“</b>. Claude erklärt sie dir genauer.</div>
+<section id="a0" class="karte wichtig"><h2><span class="sym">⭐</span>Das Wichtigste</h2>
+<ul>
+<li>Der <strong>FI-Schutzschalter</strong> misst den <strong>Unterschied zwischen hin- und zurückfließendem Strom</strong> (L und N). Ist der Unterschied zu groß, schaltet er <strong>allpolig</strong> (Außenleiter und Neutralleiter) innerhalb von <strong>0,2 bis 0,4 s</strong> ab.
+</li>
+<li><strong>Aufschrift lesen:</strong> $I_{\Delta n} = 0{,}03\,\text{A}$ = löst bei <strong>30 mA Fehlerstrom</strong> aus; <strong>25 A</strong> = <strong>Nennstrom</strong>, also der Strom, der dauerhaft fließen darf.
+</li>
+<li>Ein FI schützt <strong>nicht vor Überlast oder Kurzschluss</strong>: Dafür braucht es zusätzlich eine <strong>Sicherung bzw. einen Leitungsschutzschalter</strong>.
+</li>
+<li><strong>Funktionsweise:</strong> L und N laufen durch einen <strong>Ringkern (Summenstromwandler)</strong>. Normal heben sich die Magnetfelder auf. Bei einem Fehlerstrom bleibt ein Magnetfeld übrig, es <strong>induziert eine Spannung in der Spule</strong>, der <strong>Auslöser</strong> trennt alle Pole.
+</li>
+<li><strong>Testtaste</strong> (halbjährlich betätigen): erzeugt über <strong>R1</strong> künstlich einen Fehlerstrom am Ringkern vorbei.
+</li>
+<li>Neues Kapitel 45: <strong>Woher stammt unser Strom?</strong> Das <strong>Versorgungsnetz</strong> verbindet Erzeuger und Verbraucher; in der Schweiz ist <strong>Swissgrid</strong> dafür verantwortlich.
+</li></ul>
+</section>
+<section id="a1" class="karte ablauf"><h2><span class="sym">🎬</span>Ablauf der Stunde</h2>
+<ul>
+<li class="zl"><span class="zeit">14:15</span>Weiter auf MMTS, Seite <em>44 Fehlerstromschalter</em>, Aufgabe <em>Innenleben FI-Schutzschalter</em> (Fortsetzung der letzten Lektion)
+</li>
+<li class="zl"><span class="zeit">14:19</span>Lehrer gibt einen Tipp für Prüfungen: Bei Aufgaben in der Elektrotechnik <strong>Gegeben und Gesucht farbig markieren</strong>
+</li>
+<li class="zl"><span class="zeit">14:24</span>Text <em>Aufbau des FI-Schalters</em> gelesen
+</li>
+<li class="zl"><span class="zeit">14:26</span>Erklärvideo „Wie erkennt ein FI-Schalter einen Stromfehler?“ angeschaut
+</li>
+<li class="zl"><span class="zeit">14:31</span>Aufgabe <em>Daten auf dem FI-Schutzschalter</em> (Foto eines FI mit 25 A / 0,03 A)
+</li>
+<li class="zl"><span class="zeit">14:34</span>Antworten für <em>Daten auf dem FI-Schutzschalter</em> und <em>Innenleben FI-Schutzschalter</em> geschrieben
+</li>
+<li class="zl"><span class="zeit">14:52</span>Weiter mit Kapitel <em>45 Wie werden wir mit Energie versorgt</em>: Diskussion „Woher stammt Strom?“ (Murmelspaziergang, 10 Min.)
+</li>
+<li class="zl"><span class="zeit">15:00</span>Abschnitt <em>Versorgungsnetz</em> (Swissgrid, Karte des Schweizer Übertragungsnetzes), Ende der Lektion
+</li></ul>
+</section>
+<section id="a2" class="karte notizen"><h2><span class="sym">📒</span>Notizen</h2>
+<h3>Aufgabe des FI-Schutzschalters</h3>
+<div class="info"><strong>Definition:</strong> Ein <strong>FI-Schutzschalter</strong> (Fehlerstrom-Schutzschalter, fachlich RCD) misst den <strong>Unterschied zwischen dem einfließenden und dem abfließenden Strom</strong>. Tritt ein <strong>Fehlerstrom</strong> auf (Strom fließt ungewollt z. B. über Erde oder einen Menschen ab), schaltet er die Betriebsmittel innerhalb von <strong>0,2 bis 0,4 s allpolig</strong> ab.</div>
+<ul>
+<li><strong>Allpolig</strong> heißt: Außenleiter (L) <strong>und</strong> Neutralleiter (N) werden getrennt.
+</li>
+<li>Die sofortige Abschaltung verringert das Risiko schwerer oder tödlicher Unfälle stark.
+</li>
+<li>FI-Schalter müssen nach Norm <strong>regelmäßig geprüft</strong> werden (Testtaste).
+</li>
+<li>Ein FI ist <strong>kein Stromzähler</strong> und <strong>kein Überstromschutz</strong>: Er misst nur die <strong>Differenz</strong>, nicht den Verbrauch.
+</li>
+<li>Laut MMTS ist das Prinzip des FI <strong>prüfungsrelevant</strong>: Multimediaelektroniker/innen EFZ müssen es genau erklären können.
+</li></ul>
+<h3>Aufbau und Funktionsweise</h3>
+<figure><img src="../img/2026-12-15_14-15_14-28-59_0240_0230_0210_0700.jpg" alt="Erklärvideo: Aufbau des FI mit Kontakten, Feder, Auslöser, Wicklung und Ringkern" loading="lazy" onclick="gross(this)"><figcaption>Erklärvideo: Aufbau des FI mit Kontakten, Feder, Auslöser, Wicklung und Ringkern</figcaption></figure>
+<p class="">Bauteile: <strong>Kontakte L + N</strong>, <strong>Ringkern (Summenstromwandler)</strong> mit <strong>Wicklung</strong>, <strong>Auslöser</strong>, <strong>Feder</strong>, <strong>Prüftaste</strong> mit Widerstand R1.</p>
+<ol>
+<li>L und N laufen <strong>beide durch den Ringkern</strong>.
+</li>
+<li><strong>Normalfall:</strong> Der Strom in L ist gleich groß wie in N, aber in <strong>entgegengesetzter Richtung</strong>. Die beiden Magnetfelder <strong>heben sich auf</strong>, im Kern bleibt kein Magnetfeld <span class='pfeil'>→</span> kein Auslösesignal, der FI bleibt EIN.
+</li>
+<li><strong>Fehlerfall:</strong> Ein Teil des Stroms fließt über einen anderen Weg (PE, Erde, Mensch) zurück. Dann sind die Ströme in L und N <strong>ungleich</strong>, im Ringkern <strong>bleibt ein Magnetfeld übrig</strong>.
+</li>
+<li>Dieses (wechselnde) Magnetfeld <strong>induziert in der Wicklung eine Spannung</strong>.
+</li>
+<li>Der <strong>Auslöser</strong> öffnet die Kontakte und trennt <strong>alle Pole</strong>.
+</li></ol>
+<figure><img src="../img/2026-12-15_14-15_14-27-27_0190_0020_0270_0830.jpg" alt="Erklärvideo: Normalfall, die Felder von L und N heben sich im Kern auf" loading="lazy" onclick="gross(this)"><figcaption>Erklärvideo: Normalfall, die Felder von L und N heben sich im Kern auf</figcaption></figure>
+<p class="">Im Normalfall gilt (Momentanwerte mit Vorzeichen, gleicher Bezugssinn durch den Kern): $$i_L + i_N = 0$$</p>
+<p class="">Der Fehlerstrom ist die Differenz zwischen hinfließendem und zurückfließendem Strom (Beträge): $$I_\Delta = I_L - I_N \quad \text{(Fehlerstrom in A)}$$ $$I_L = I_\Delta + I_N \quad \text{(Strom im Außenleiter in A)}$$ $$I_N = I_L - I_\Delta \quad \text{(Strom im Neutralleiter in A)}$$</p>
+<p class="">Der FI löst aus, wenn $I_\Delta \geq I_{\Delta n}$ (Bemessungsfehlerstrom, z. B. 30 mA).</p>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>$I_L$</td><td>Strom im Außenleiter (hin)</td><td>A</td></tr>
+<tr><td>$I_N$</td><td>Strom im Neutralleiter (zurück)</td><td>A</td></tr>
+<tr><td>$I_\Delta$</td><td>Fehlerstrom (Differenz)</td><td>A</td></tr>
+<tr><td>$I_{\Delta n}$</td><td>Bemessungsfehlerstrom (Auslösewert auf dem FI)</td><td>A</td></tr>
+</table>
+<h3>Testtaste</h3>
+<ul>
+<li>Drückt man <strong>Test</strong>, fließt ein kleiner Strom über den Widerstand <strong>R1</strong> <strong>am Ringkern vorbei</strong> zurück.
+</li>
+<li>So entsteht <strong>künstlich ein Fehlerstrom</strong>, und man prüft, ob der FI wirklich auslöst.
+</li>
+<li>Auf dem Gerät steht: <strong>halbjährlich betätigen</strong>.
+</li></ul>
+<h3>Daten auf dem FI-Schutzschalter</h3>
+<figure><img src="../img/2026-12-15_14-15_14-39-17_0320_0250_0320_0700.jpg" alt="Aufschrift eines FI-Schutzschalters: 25 A, IΔn 0,03 A, Testtaste, Fehlerstromanzeige" loading="lazy" onclick="gross(this)"><figcaption>Aufschrift eines FI-Schutzschalters: 25 A, IΔn 0,03 A, Testtaste, Fehlerstromanzeige</figcaption></figure>
+<table><tr><th>Aufschrift</th><th>Bedeutung</th></tr>
+<tr><td><strong>25 A</strong></td><td><strong>Nennstrom</strong>: so viel Strom darf dauerhaft durch den Schalter fließen</td></tr>
+<tr><td><strong>IΔn 0,03 A</strong></td><td><strong>Bemessungsfehlerstrom</strong>: löst bei 30 mA Fehlerstrom aus (Personenschutz)</td></tr>
+<tr><td><strong>230 V~</strong></td><td>Nennspannung, Wechselspannung</td></tr>
+<tr><td><strong>Test</strong></td><td>Prüftaste, halbjährlich betätigen</td></tr>
+<tr><td><strong>Fehlerstromanzeige</strong></td><td>zeigt an, dass der FI wegen eines Fehlerstroms ausgelöst hat</td></tr>
+<tr><td><strong>Im = 1500 A</strong></td><td>Bemessungs-Schaltvermögen (so viel Strom kann er sicher schalten)</td></tr>
+<tr><td><strong>6000</strong> (im Rechteck)</td><td>Bemessungs-Kurzschlussstrom in A (mit vorgeschalteter Sicherung)</td></tr>
+</table>
+<h3>Woher stammt unser Strom? (Kapitel 45)</h3>
+<ul>
+<li>Diskussionsauftrag (Murmelspaziergang, 10 Min.): Woher kommt unsere Elektrizität und mit welchen Technologien wird sie erzeugt?
+</li>
+<li>Mögliche Antworten: <strong>Wasserkraft</strong> (Laufwasser- und Speicherkraftwerke mit Staudamm, Pumpspeicher), <strong>Kernkraft</strong>, <strong>Sonne (Photovoltaik)</strong>, <strong>Wind</strong>, <strong>Biomasse</strong>, <strong>Geothermie</strong>, <strong>fossile Kraftwerke</strong> (Gas, Kohle) und <strong>Import</strong> aus dem Ausland.
+</li></ul>
+<h3>Versorgungsnetz</h3>
+<div class="info"><strong>Definition:</strong> Das <strong>Versorgungsnetz</strong> ist das Rückgrat der Stromversorgung und verbindet <strong>Erzeuger und Verbraucher</strong>.</div>
+<ul>
+<li>In der Schweiz ist <strong>Swissgrid</strong> die nationale Netzgesellschaft: Sie überwacht das Netz und sorgt für den sicheren Betrieb.
+</li>
+<li>Das Netz hat Leitungen mit <strong>unterschiedlicher Kapazität</strong>: Auf der Karte sind <strong>380 kV</strong>, <strong>220 kV</strong> und <strong>150 kV</strong> eingezeichnet, dazu Schaltanlagen mit und ohne Transformatoren.
+</li></ul>
+<figure><img src="../img/2026-12-15_14-15_15-00-04_0320_0460_0480_0540.jpg" alt="Karte des Schweizer Übertragungsnetzes (380 kV / 220 kV / 150 kV)" loading="lazy" onclick="gross(this)"><figcaption>Karte des Schweizer Übertragungsnetzes (380 kV / 220 kV / 150 kV)</figcaption></figure>
+</section>
+<section id="a3" class="karte rechnen"><h2><span class="sym">🧮</span>Rechenwege</h2>
+<h3>Beispiel 1: Löst der FI aus? (aus dem Erklärvideo)</h3>
+<ol>
+<li><strong>Gegeben:</strong> $I_L = 1{,}00\,\text{A}$, $I_N = 0{,}96\,\text{A}$, FI mit $I_{\Delta n} = 30\,\text{mA}$
+</li>
+<li><strong>Gesucht:</strong> Fehlerstrom $I_\Delta$ und ob der FI auslöst
+</li>
+<li><strong>Formel:</strong> $I_\Delta = I_L - I_N$ (Differenz aus Hin- und Rückstrom)
+</li>
+<li><strong>Einsetzen:</strong> $I_\Delta = 1{,}00\,\text{A} - 0{,}96\,\text{A}$
+</li>
+<li><strong>Ergebnis:</strong> $I_\Delta = 0{,}04\,\text{A} = 40\,\text{mA}$. Weil $40\,\text{mA} &gt; 30\,\text{mA}$, <strong>löst der FI aus</strong>.
+</li>
+<li><strong>Warum?</strong> 40 mA fließen nicht über N zurück, sondern über einen anderen Weg (z. B. PE oder einen Menschen). Diese Differenz ist größer als der Auslösewert auf dem Gerät.
+</li></ol>
+</section>
+<section id="a4" class="karte beispiele"><h2><span class="sym">💡</span>Beispiele</h2>
+<ul>
+<li><strong>Schema „Innenleben FI-Schutzschalter“:</strong> Die Lampe hat eine <strong>Verbindung zum PE</strong>. Ein Teil des Stroms fließt über PE statt über N zurück <span class='pfeil'>→</span> Ströme in L und N ungleich <span class='pfeil'>→</span> FI löst aus.
+</li>
+<li><strong>FI-Aufschrift 25 A / IΔn 0,03 A:</strong> löst bei 30 mA Fehlerstrom aus, darf dauerhaft 25 A führen, schützt aber nicht vor Überlast.
+</li></ul>
+</section>
+<section id="a5" class="karte "><h2><span class="sym">•</span>Meine Aufgaben</h2>
+<h3>MMTS Kapitel 44 Fehlerstromschalter, Seite unbekannt, Aufgabe „Daten auf dem FI-Schutzschalter“ 1–3</h3>
+<figure><img src="../img/2026-12-15_14-15_14-35-16_0320_0500_0640_0230.jpg" alt="Deine Antworten zu den Daten auf dem FI-Schutzschalter" loading="lazy" onclick="gross(this)"><figcaption>Deine Antworten zu den Daten auf dem FI-Schutzschalter</figcaption></figure>
+<ul>
+<li><strong>Status:</strong> ✅ fertig (alle drei Fragen beantwortet)
+</li>
+<li><strong>Meine Lösung:</strong> 1. Löst bei 30 mA Fehlerstrom aus (IΔn 0,03 A). 2. 25 A ist der Nennstrom, also wie viel Strom dauerhaft durch den Schalter fließen darf; vor Überlast schützt er nicht, dafür braucht es eine Sicherung. 3. Irgendwo fließt Strom über die Erde ab, z. B. wegen eines defekten Geräts, eines beschädigten Kabels oder Feuchtigkeit; oder N und PE sind irgendwo verbunden.
+</li>
+<li><strong>Richtig</strong> ✅ Alle drei Antworten stimmen. Bei 3. könnte man noch ergänzen: Auch viele kleine Ableitströme mehrerer Geräte zusammen oder ein defekter FI können das ständige Auslösen verursachen.
+</li></ul>
+<h3>MMTS Kapitel 44 Fehlerstromschalter, Seite 48/50, Aufgabe „Innenleben FI-Schutzschalter“ 1–3</h3>
+<figure><img src="../img/2026-12-15_14-15_14-34-46_0320_0240_0640_0700.jpg" alt="Deine Antworten zum Innenleben des FI-Schutzschalters" loading="lazy" onclick="gross(this)"><figcaption>Deine Antworten zum Innenleben des FI-Schutzschalters</figcaption></figure>
+<ul>
+<li><strong>Status:</strong> ✅ fertig (alle drei Fragen beantwortet)
+</li>
+<li><strong>Meine Lösung:</strong> 1. Die Lampe hat eine Verbindung zum PE, deshalb fließt ein Teil vom Strom über den PE zurück und nicht über N; der Strom im Wandler ist bei L und N nicht mehr gleich groß, der Schalter löst aus. 2. Mit der Testtaste fließt ein kleiner Strom über R1 am Wandler vorbei zurück, so entsteht künstlich ein Fehlerstrom. 3. L und N gehen durch einen Ringkern, normal sind die Ströme gleich groß und entgegengesetzt, die Magnetfelder heben sich auf; fließt irgendwo Strom ab, bleibt ein Magnetfeld übrig, das in der Spule eine Spannung erzeugt, und der Auslöser trennt alle Pole.
+</li>
+<li><strong>Richtig</strong> ✅ Die Erklärung enthält alle wichtigen Punkte: Ringkern, Ströme gleich und entgegengesetzt, Restmagnetfeld, Spannung in der Spule, allpolige Abschaltung. Für die Prüfung kannst du noch die Zahlen dazunehmen: Auslösung meist bei 30 mA, innerhalb von 0,2 bis 0,4 s.
+</li></ul>
+<h3>MMTS Kapitel 45 Wie werden wir mit Energie versorgt, Seite unbekannt, Aufgabe „Woher stammt Strom (elektrische Energie)?“</h3>
+<figure><img src="../img/2026-12-15_14-15_14-58-18_0320_0400_0640_0300.jpg" alt="Deine Stichworte zur Frage „Woher stammt Strom?“" loading="lazy" onclick="gross(this)"><figcaption>Deine Stichworte zur Frage „Woher stammt Strom?“</figcaption></figure>
+<ul>
+<li><strong>Status:</strong> ⏳ nicht fertig (Liste angefangen, Einreichen nicht zu sehen)
+</li>
+<li><strong>Meine Lösung:</strong> „staudamm, wind, wasser, solar, Atomkraftwerk,“
+</li></ul>
+<div class="info"><strong>Korrektur:</strong> Gute Liste, aber „Staudamm“ und „Wasser“ sind beides <strong>Wasserkraft</strong>. Besser nach Technologie ordnen: <strong>Wasserkraft</strong> (Laufwasserkraftwerk am Fluss, Speicherkraftwerk mit Staudamm, Pumpspeicherkraftwerk), <strong>Kernkraft</strong>, <strong>Photovoltaik (Sonne)</strong>, <strong>Windkraft</strong>, <strong>Biomasse</strong>, <strong>Geothermie</strong>, <strong>fossile Kraftwerke</strong> (Gas, Kohle) und <strong>Stromimport</strong>.</div>
+<p class=""><strong>Warum war es falsch?</strong> Nicht falsch, nur doppelt: Ein Staudamm ist kein eigener Energieträger, sondern eine Bauart eines Wasserkraftwerks.</p>
+<ul>
+<li><strong>Ansatz zum Fertigmachen:</strong> Ordne die Stichworte nach Energieträger und schreibe zu jedem die Technologie (z. B. „Wasser <span class='pfeil'>→</span> Speicherkraftwerk mit Staudamm“). Danach auf <strong>Einreichen</strong> klicken.
+</li></ul>
+</section>
+<section id="a6" class="karte aufgaben"><h2><span class="sym">📌</span>Aufgaben &amp; Termine</h2>
+<ul>
+<li>[ ] MMTS Kapitel 45 Wie werden wir mit Energie versorgt, Seite unbekannt, Aufgabe „Woher stammt Strom?“ – Termin unbekannt
+</li>
+<li>Tipp vom Lehrer für Prüfungen (auch Abschlussprüfung): <strong>Gegeben</strong> und <strong>Gesucht</strong> in Elektrotechnik-Aufgaben mit <strong>zwei Farben markieren</strong>.
+</li></ul>
+</section>
+<section id="a7" class="karte offen"><h2><span class="sym">❓</span>Offene Fragen</h2>
+<ul>
+<li>Ob die Antworten zu <em>Daten auf dem FI-Schutzschalter</em> und <em>Innenleben FI-Schutzschalter</em> mit <strong>Einreichen</strong> abgegeben wurden, ist auf den Bildschirmfotos nicht zu sehen. Am besten auf MMTS kurz nachschauen.
+</li>
+<li>Die Tonaufnahme war kaum verständlich. Was im Murmelspaziergang besprochen wurde, war nicht zu hören.
+</li></ul>
+</section>
+<section id="a8" class="karte karten"><h2><span class="sym">🃏</span>Lernkarten</h2>
+<ul>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was misst ein FI-Schutzschalter?</strong></div><div class="a">Den Unterschied zwischen hinfließendem (L) und zurückfließendem (N) Strom.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was bedeutet IΔn 0,03 A auf einem FI?</strong></div><div class="a">Er löst bei 30 mA Fehlerstrom aus.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was bedeutet 25 A auf einem FI?</strong></div><div class="a">Nennstrom: so viel Strom darf dauerhaft durch den Schalter fließen.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Schützt ein FI vor Überlast?</strong></div><div class="a">Nein, dafür braucht es zusätzlich eine Sicherung bzw. einen Leitungsschutzschalter.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Warum löst der FI im Normalfall nicht aus?</strong></div><div class="a">Die Ströme in L und N sind gleich groß und entgegengesetzt, ihre Magnetfelder im Ringkern heben sich auf.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Was macht die Testtaste?</strong></div><div class="a">Sie leitet über R1 Strom am Ringkern vorbei und erzeugt so künstlich einen Fehlerstrom.</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wie stellt man $I_\Delta = I_L - I_N$ nach $I_N$ um?</strong></div><div class="a">$I_N = I_L - I_\Delta$</div>
+</li>
+<li class="lk" onclick="this.classList.toggle('offen')"><div class="f"><strong>Wer betreibt das Schweizer Übertragungsnetz?</strong></div><div class="a">Swissgrid, die nationale Netzgesellschaft.</div>
+</li></ul>
+</section></main></div><button id="nvknopf">❓ Nicht verstanden – erklär mir das</button>
+<div id="zoom" onclick="this.style.display='none'"><img></div><script>
+function gross(i){const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.style.display='flex'}
+// ---- "Nicht verstanden": markieren -> gelb merken -> Claude erklaert
+const SCHLUESSEL='nv:'+location.pathname, main=document.querySelector('main'), knopf=document.getElementById('nvknopf');
+const INFO=document.body.dataset;
+function laden(){try{return JSON.parse(localStorage.getItem(SCHLUESSEL)||'[]')}catch(e){return[]}}
+function speichern(l){try{localStorage.setItem(SCHLUESSEL,JSON.stringify(l))}catch(e){}}
+function umfeld(text){const t=[...main.querySelectorAll('section')].map(x=>x.innerText).join('\n'),i=t.indexOf(text);
+  if(i<0)return'';return t.slice(Math.max(0,i-350),Math.min(t.length,i+text.length+350)).replace(/\s+/g,' ')}
+function claudeFragen(text){
+  const frage='Ich bin Berufsschüler. Fach: '+INFO.fach+', Thema: '+INFO.thema+'.\n'+
+   'In meinen Notizen verstehe ich diese Stelle nicht:\n„'+text+'“\n\n'+
+   'Zusammenhang aus meinen Notizen:\n„…'+umfeld(text).slice(0,900)+'…“\n\n'+
+   'Erklär mir das bitte genauer und einfach, Schritt für Schritt, mit einem Beispiel aus dem Alltag oder der Technik. '+
+   'Wenn eine Rechnung dabei ist, rechne sie mit allen Zwischenschritten vor. Stell mir am Ende eine kurze Kontrollfrage, ob ich es verstanden habe.';
+  window.open('https://claude.ai/new?q='+encodeURIComponent(frage),'_blank');
+}
+function bereichMarkieren(r,text){  // alle Textstuecke im Bereich gelb einfaerben (auch ueber fett/kursiv hinweg)
+  const knoten=[],w=document.createTreeWalker(r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentNode:r.commonAncestorContainer,NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){if(r.intersectsNode(n)&&n.data.trim())knoten.push(n)}
+  knoten.forEach(n=>{let s=0,e=n.data.length;if(n===r.startContainer)s=r.startOffset;if(n===r.endContainer)e=r.endOffset;if(s>=e)return;
+    const mitte=n.splitText(s);mitte.splitText(e-s);const m=document.createElement('mark');m.className='nv';m.dataset.t=text;
+    m.title='Nicht verstanden – klicken zum Erklären';m.onclick=()=>claudeFragen(text);mitte.replaceWith(m);m.appendChild(mitte)});
+}
+function einfaerben(text){  // gespeicherte Stelle wiederfinden
+  const sel=window.getSelection();sel.removeAllRanges();
+  const r0=document.createRange();r0.setStart(main,0);r0.collapse(true);sel.addRange(r0);
+  if(window.find&&window.find(text,false,false,false,false,false,false)){const r=sel.getRangeAt(0).cloneRange();sel.removeAllRanges();
+    if(main.contains(r.commonAncestorContainer)){bereichMarkieren(r,text);return true}}
+  sel.removeAllRanges();return false}
+function liste(){
+  let s=document.getElementById('meinefragen');const l=laden();
+  if(!l.length){if(s)s.remove();return}
+  if(!s){s=document.createElement('section');s.id='meinefragen';s.className='karte fragen';main.appendChild(s)}
+  s.innerHTML='<h2><span class="sym">🟨</span>Meine markierten Stellen</h2><ul>'+l.map((t,i)=>'<li>„'+t.replace(/</g,'&lt;')+'“'+
+   '<button class="erk" data-i="'+i+'">Nochmal erklären</button><button class="weg" data-i="'+i+'">Verstanden ✓</button></li>').join('')+'</ul>';
+  s.querySelectorAll('.erk').forEach(b=>b.onclick=()=>claudeFragen(laden()[b.dataset.i]));
+  s.querySelectorAll('.weg').forEach(b=>b.onclick=()=>{const l=laden(),t=l.splice(b.dataset.i,1)[0];speichern(l);
+    document.querySelectorAll('mark.nv').forEach(m=>{if(m.dataset.t===t)m.replaceWith(...m.childNodes)});main.normalize();liste()});
+}
+document.addEventListener('mouseup',e=>{
+  if(e.target===knopf)return;
+  setTimeout(()=>{const sel=window.getSelection();
+    if(sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0),B=/[\wÄÖÜäöüß]/;  // auf ganze Woerter erweitern
+      if(r.startContainer.nodeType===3){let i=r.startOffset;while(i>0&&B.test(r.startContainer.data[i-1]))i--;r.setStart(r.startContainer,i)}
+      if(r.endContainer.nodeType===3){let i=r.endOffset;const d=r.endContainer.data;while(i<d.length&&B.test(d[i]))i++;r.setEnd(r.endContainer,i)}}
+    const text=sel.toString().trim();
+    if(text.length<3||!main.contains(sel.anchorNode)){knopf.style.display='none';return}
+    const r=sel.getRangeAt(0).getBoundingClientRect();
+    knopf.style.left=(window.scrollX+r.left)+'px';knopf.style.top=(window.scrollY+r.bottom+8)+'px';knopf.style.display='block';
+    knopf.dataset.text=text.slice(0,400);letzterBereich=sel.getRangeAt(0).cloneRange()},10)});
+let letzterBereich=null;
+knopf.onmousedown=e=>e.preventDefault();
+knopf.onclick=()=>{const text=knopf.dataset.text;knopf.style.display='none';
+  const l=laden();if(!l.includes(text)){l.push(text);speichern(l)}
+  if(letzterBereich)bereichMarkieren(letzterBereich,text);window.getSelection().removeAllRanges();liste();claudeFragen(text)};
+laden().forEach(einfaerben);liste();
+</script></body></html>
